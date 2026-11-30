@@ -127,18 +127,18 @@
   <text class="title" x="520" y="317">Midas DL16 Stagebox (Sacristy — AES50-B)</text>
   <text class="port" x="520" y="340">INPUTS (1–16):</text>
   <text class="sub" x="530" y="357">In 1–6: Sanctuary Mics (Pods, Chair, Altar, Lavs)</text>
-  <text class="sub" x="530" y="374">In 15–16: Yamaha MG16 Main Out [VERIFY]</text>
-  <text class="sub" x="530" y="391">In [VERIFY]: Yamaha MG16 Discrete Monitor Out</text>
+  <text class="sub" x="530" y="374">In 15–16: Yamaha MG16 Main Out</text>
+  <text class="sub" x="530" y="391">In 14: Yamaha MG16 Discrete Monitor Out</text>
   <text class="port" x="520" y="416">OUTPUTS (1–8):</text>
   <text class="sub" x="530" y="433">Out 7: Mono Comp &rarr; PPA T35 &nbsp;|&nbsp; Out 8: Mono Comp &rarr; FSR ML-800</text>
-  <text class="sub" x="530" y="450">Out [VERIFY]: Choir Mono &rarr; K12.2 Stage Left</text>
-  <text class="sub" x="530" y="467">Out [VERIFY]: Monitor GEQ &rarr; CP8 Piano Monitor</text>
+  <text class="sub" x="530" y="450">Out 6: Choir Mono &rarr; K12.2 Stage Left</text>
+  <text class="sub" x="530" y="467">Out 1: Monitor GEQ &rarr; CP8 Piano Monitor</text>
 
   <!-- Williams Sound PPA T35 -->
   <rect class="box-hoh" x="505" y="514" width="390" height="90"/>
   <text class="title" x="520" y="537">Williams Sound PPA T35 (Hearing Assistance)</text>
   <text class="sub" x="520" y="556">FM Broadcast Transmitter for Hard-of-Hearing Receivers</text>
-  <text class="port" x="520" y="576">IN: Compressed Mono Feed from DL16 Out 7 [VERIFY]</text>
+  <text class="port" x="520" y="576">IN: Compressed Mono Feed from DL16 Out 7</text>
   <text class="sub" x="520" y="593">100:1 RMS Comp keeps whispers &amp; loud speech even</text>
 
   <!-- Sacristy Room Combiner Wall Panel -->
@@ -183,25 +183,29 @@
 
   <!-- MG16 Main Out -> DL16 In 15-16 -->
   <path class="w-choir" d="M 270 354 H 442 V 370 H 505" marker-end="url(#arr-green)"/>
-  <rect class="lbl-bg" x="290" y="339" width="136" height="20"/>
-  <text class="lbl" x="358" y="353" text-anchor="middle">MG16 Main (XLR)</text>
+  <rect class="lbl-bg" x="284" y="339" width="148" height="20"/>
+  <text class="lbl" x="358" y="353" text-anchor="middle">MG16 Main &rarr; In 15–16</text>
 
-  <!-- MG16 Monitor Out -> DL16 In -->
+  <!-- MG16 Monitor Out -> DL16 In 14 -->
   <path class="w-mon" d="M 270 378 H 426 V 390 H 505" marker-end="url(#arr-purple)"/>
   <rect class="lbl-bg" x="284" y="382" width="136" height="20"/>
-  <text class="lbl" x="352" y="396" text-anchor="middle">MG16 Mon (Discrete)</text>
+  <text class="lbl" x="352" y="396" text-anchor="middle">MG16 Mon &rarr; In 14</text>
 
   <!-- M32C <-> DL16 AES50-B -->
   <path class="w-aes" d="M 700 252 V 294" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
   <rect class="lbl-bg" x="712" y="262" width="178" height="22"/>
   <text class="lbl" x="801" y="277" text-anchor="middle">AES50-B (Shielded Cat5e/6)</text>
 
-  <!-- DL16 Out -> K12.2 Stage Left -> Stage Right -->
+  <!-- DL16 Out 6 -> K12.2 Stage Left -> Stage Right -->
   <path class="w-choir" d="M 505 448 H 458 V 412 H 132 V 424" marker-end="url(#arr-green)"/>
+  <rect class="lbl-bg" x="256" y="401" width="114" height="18"/>
+  <text class="lbl" x="313" y="413" text-anchor="middle">DL16 Out 6 (Mono)</text>
   <path class="w-choir-thru" d="M 225 466 H 250" marker-end="url(#arr-green)"/>
 
-  <!-- DL16 Out -> CP8 Piano -> Organ -->
+  <!-- DL16 Out 1 -> CP8 Piano -> Organ -->
   <path class="w-mon" d="M 505 466 H 468 V 520 H 132 V 532" marker-end="url(#arr-purple)"/>
+  <rect class="lbl-bg" x="256" y="510" width="114" height="18"/>
+  <text class="lbl" x="313" y="522" text-anchor="middle">DL16 Out 1 (GEQ)</text>
   <path class="w-mon-thru" d="M 225 574 H 250" marker-end="url(#arr-purple)"/>
 
   <!-- DL16 Out 7 -> PPA T35 -->

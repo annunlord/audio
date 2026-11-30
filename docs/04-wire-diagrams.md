@@ -10,7 +10,7 @@ This tab contains the physical wiring schematics for both the **Present (Current
 
 ![Current State Physical Wire Diagram](diagrams/current-state-wiring.svg)
 
-*Key notes: Spoken word runs through DL16 → M32C → FSR ML-800 → ceiling speakers & overflow rooms. Choir mains (QSC K12.2 Stage Left → Stage Right) and choir monitors (QSC CP8 Piano → Organ, with M32C GEQ) run via mono XLR passthroughs from the Sacristy DL16. Exact DL16 XLR port numbers marked `[VERIFY]` should be confirmed at the Sacristy rack.*
+*Key notes: Spoken word runs through DL16 (In 1–6) → M32C → DL16 Out 8 → FSR ML-800 → ceiling speakers & overflow rooms. Choir mains (Yamaha MG16 Main → DL16 In 15–16 → M32C → DL16 Out 6 → QSC K12.2 Stage Left → Stage Right) and choir monitors (Yamaha MG16 Monitor → DL16 In 14 → M32C GEQ → DL16 Out 1 → QSC CP8 Piano → Organ) run via mono XLR passthroughs. Hearing assist (PPA T35) is fed from DL16 Out 7.*
 <!-- landscape-end -->
 
 <!-- landscape-start -->
@@ -26,9 +26,9 @@ This tab contains the physical wiring schematics for both the **Present (Current
 ```mermaid
 flowchart LR
     subgraph Input["1. Input Stage (Sacristy DL16 - AES50B)"]
-        Mics["Spoken Word Mics\n(Ch 1-6: Pods, Chair, Altar, Lavs)"]
-        MG16Main["Yamaha MG16\nMain Out"]
-        MG16Mon["Yamaha MG16\nDiscrete Monitor Out"]
+        Mics["Spoken Word Mics\n(DL16 In 1-6: Pods, Chair, Altar, Lavs)"]
+        MG16Main["Yamaha MG16 Main Out\n(DL16 In 15-16)"]
+        MG16Mon["Yamaha MG16 Discrete Monitor Out\n(DL16 In 14)"]
     end
 
     subgraph Proc["2. Channel Processing & EQ"]
@@ -51,8 +51,8 @@ flowchart LR
     subgraph PhysOut["5. Physical Outputs (Current Phase 1)"]
         OutFSR["DL16 Out 8 -> FSR ML-800\n-> Ceiling Speakers & Overflow"]
         OutPPA["DL16 Out 7 -> PPA T35\n(Hearing Assistance)"]
-        OutK12["DL16 Out -> K12.2 Stage Left\n--XLR Thru--> K12.2 Stage Right"]
-        OutCP8["DL16 Out -> CP8 Piano Monitor\n--XLR Thru--> CP8 Organ Monitor"]
+        OutK12["DL16 Out 6 -> K12.2 Stage Left\n--XLR Thru--> K12.2 Stage Right"]
+        OutCP8["DL16 Out 1 -> CP8 Piano Monitor\n--XLR Thru--> CP8 Organ Monitor"]
     end
 
     Mics --> MicDSP --> AMix --> Bus3

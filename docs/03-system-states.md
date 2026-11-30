@@ -8,19 +8,19 @@ This section documents how the Annunciation of the Lord audio system evolved, ho
 
 | Aspect | Past State (Legacy Analog) | Present State (Hybrid Transitional) | Desired Future State (Full Digital Zones) |
 | :--- | :--- | :--- | :--- |
-| **Core Mixing** | Legacy analog mixer [VERIFY: model] | **Midas M32C** (Sacristy) + **DL16** (AES50B) | **Midas M32C** + **DL16** (AES50B) + **DL32** (Mechanical Room, AES50A) |
+| **Core Mixing** | Legacy analog mixer DN-312X | **Midas M32C** (Sacristy) + **DL16** (AES50B) | **Midas M32C** + **DL16** (AES50B) + **DL32** (Mechanical Room, AES50A) |
 | **Spoken Word** | Analog mixer → FSR ML-800 → Downward-firing ceiling speakers | Mics → DL16 → M32C (AutoMixer) → Mono feed → **FSR ML-800** → Ceiling speakers | Mics → DL16 → M32C → **DL32 discrete Matrix outs** → Crown CDi1000 amps → Ceiling speakers |
 | **Choir Mains** | Shared with ceiling speakers (limited headroom & clarity) | **Yamaha MG16** → DL16 → M32C → DL16 Out → **QSC K12.2 (Stage L)** → *XLR thru* → **K12.2 (Stage R)** *(Mono)* | **Yamaha MG16** → DL16 → M32C → **Discrete Stereo L/R** to K12.2 Stage Left & Stage Right |
-| **Choir Monitors** | None / ad-hoc [VERIFY] | **Yamaha MG16 Monitor Out** → DL16 → M32C **(Graphic EQ)** → DL16 Out → **QSC CP8 (Piano)** → *XLR thru* → **CP8 (Organ)** *(Mono)* | **Discrete monitor outputs** for CP8 Piano & CP8 Organ (independent mix/EQ per position) |
+| **Choir Monitors** | None / ad-hoc by the organ | **Yamaha MG16 Monitor Out** → DL16 → M32C **(Graphic EQ)** → DL16 Out → **QSC CP8 (Piano)** → *XLR thru* → **CP8 (Organ)** *(Mono)* | **Discrete monitor outputs** for CP8 Piano & CP8 Organ (independent mix/EQ per position) |
 | **Room Combining** | **FSR ML-800** + ML-116 & Sacristy wall panels | **FSR ML-800** + ML-116 & Sacristy wall panels *(still active)* | **M32C Matrices (Z1–Z7)** + **Zero-fee replacement wall panels** *(reusing existing wiring if feasible)* |
-| **Hearing Assist** | Legacy feed [VERIFY] | **Williams Sound PPA T35** fed from heavily compressed M32C Mono bus (DL16 Out 7) | **Williams Sound PPA T35** fed from dedicated compressed Mono output |
-| **Power Control** | Unsequenced AC power [VERIFY] | Manual switches / existing rack power | **SurgeX SX-1115-RT** power conditioning & remote turn-on sequencing |
+| **Hearing Assist** | Legacy feed from the Mono out on the DN-312X   | **Williams Sound PPA T35** fed from heavily compressed M32C Mono bus (DL16 Out 7) | **Williams Sound PPA T35** fed from dedicated compressed Mono output |
+| **Power Control** | Unsequenced/un surge protected AC power  | Manual switches / existing rack power | **SurgeX SX-1115-RT** power conditioning & remote turn-on sequencing |
 
 ---
 
 ## 2. Past State (Legacy Analog Era)
 
-Before the Midas M32C upgrade, the entire worship space and adjacent rooms were driven by a legacy analog audio architecture centered on the **FSR ML-800 Room Combiner** in the Mechanical Room and legacy analog mixing/amplification hardware [VERIFY: legacy analog mixer & amplifier models].
+Before the Midas M32C upgrade, the entire worship space and adjacent rooms were driven by a legacy analog audio architecture centered on the **FSR ML-800 Room Combiner** in the Mechanical Room and legacy analog mixing/amplification hardware.
 
 ### How It Worked
 - Sanctuary microphones and music sources fed an analog mixer, which sent a combined feed into the **FSR ML-800** room combiner.
@@ -42,16 +42,16 @@ The system is currently in **Phase 1 (Hybrid Transitional)**: digital mixing and
 1. **Spoken Word Path (Ceiling Speakers & Overflow):**
    - Podiums (`SR POD`, `SL POD`), `Chair`, `Altar`, and Wireless Lavaliers (`LAV1`, `LAV2`) connect to the **Sacristy Midas DL16** (`AES50B`).
    - Inside the **M32C**, channels 1–6 pass through a ~124 Hz high-pass filter, feedback notch PEQs, 100:1 peak limiters, and **AutoMixer Group X** into **Bus 03 (Church Mics)**.
-   - The heavily compressed **Mono/Center** bus feeds **DL16 Output 8** [VERIFY: confirm live XLR out port], which runs via single XLR to the **FSR ML-800** in the Mechanical Room, driving the downward-firing ceiling speakers and combined overflow zones.
+   - The heavily compressed **Mono/Center** bus feeds **DL16 Output 8**, which runs via single XLR to the **FSR ML-800** in the Mechanical Room, driving the downward-firing ceiling speakers and combined overflow zones.
 2. **Hearing Assistance Path:**
-   - **DL16 Output 7** [VERIFY: confirm live XLR out port] sends the heavily compressed **Mono/Center** bus to the **Williams Sound PPA T35** transmitter so whispered prayers and loud speech are broadcast at a consistent volume.
+   - **DL16 Output 7** sends the heavily compressed **Mono/Center** bus to the **Williams Sound PPA T35** transmitter so whispered prayers and loud speech are broadcast at a consistent volume.
 3. **Choir Mains Path (Mono via XLR Passthrough):**
    - Choir microphones and instruments are mixed locally by the musicians on the **Yamaha MG16** sub-mixer.
-   - The MG16 **Main Out** feeds the **Sacristy DL16** → **M32C** → **DL16 Output** [VERIFY: exact DL16 In/Out ports] → **QSC K12.2 (Stage Left)** → *XLR passthrough* → **QSC K12.2 (Stage Right)**.
+   - The MG16 **Main Out** feeds the **Sacristy DL16 Input 15 & 16** → **M32C** → **DL16 Output 6** → **QSC K12.2 (Stage Left)** → *XLR passthrough* → **QSC K12.2 (Stage Right)**.
    - Choir inputs bypass the spoken-word AutoMixer so continuous music never ducks the priest's or reader's microphone.
 4. **Choir Monitor Path (Mono via XLR Passthrough with M32C GEQ):**
-   - The Yamaha MG16 sends a **discrete monitor/aux feed** into the **Sacristy DL16** [VERIFY: exact DL16 In port].
-   - The **M32C** applies a dedicated **Graphic EQ (GEQ)** to ring out monitor feedback and routes it out of a **DL16 Output** [VERIFY: exact DL16 Out port] → **QSC CP8 #1 (Piano Monitor)** → *XLR passthrough* → **QSC CP8 #2 (Organ Monitor)**.
+   - The Yamaha MG16 sends a **discrete monitor/aux feed** into the **Sacristy DL16 Input 14**.
+   - The **M32C** applies a dedicated **Graphic EQ (GEQ)** to ring out monitor feedback and routes it out of a **DL16 Output 1** → **QSC CP8 #1 (Piano Monitor)** → *XLR passthrough* → **QSC CP8 #2 (Organ Monitor)**.
 
 *(See **Tab 4** for the full-page Current State Physical Wire Diagram.)*
 
@@ -80,7 +80,7 @@ The goal of Phase 2 is to eliminate the aging FSR ML-800 bottleneck, unlock full
 > - **Required Functions:** Room combining (linking/unlinking Worship Space, Gathering Space, and Meeting Rooms) + overall zone level control.
 > - **Cost Constraint:** **Zero ongoing/subscription fees** (no cloud licenses or recurring SaaS control platforms).
 > - **Wiring Goal:** **Ideally reuse the existing FSR wallplate wiring** in the Choir and Sacristy walls to avoid costly drywall/conduit pulls.
-> - **Next Step — Wiring Audit [VERIFY]:** Before selecting replacement hardware, inspect the cable behind the Choir FSR ML-116 and Sacristy Room Combiner panels to document conductor count, gauge, shielding, and whether it is homerun to the Mechanical Room (e.g., 4-conductor/6-conductor low-voltage vs. Cat5e/6). Candidate zero-fee approaches to evaluate after the wiring audit include PoE/Ethernet OSC wall controllers (e.g., dedicated touchscreen/Raspberry Pi + Bitfocus Companion or M32 OSC panel) if Cat5e/6 is present or pullable, or RS-485/contact-closure-to-OSC bridges if legacy low-voltage control wire is reused.
+> - **Next Step — Wiring Audit:** Before selecting replacement hardware, inspect the cable behind the Choir FSR ML-116 and Sacristy Room Combiner panels to document conductor count, gauge, shielding, and whether it is homerun to the Mechanical Room (e.g., 4-conductor/6-conductor low-voltage vs. Cat5e/6). Candidate zero-fee approaches to evaluate after the wiring audit include PoE/Ethernet OSC wall controllers (e.g., dedicated touchscreen/Raspberry Pi + Bitfocus Companion or M32 OSC panel) if Cat5e/6 is present or pullable, or RS-485/contact-closure-to-OSC bridges if legacy low-voltage control wire is reused.
 
 ---
 

@@ -85,7 +85,7 @@ Use this only if Mixing Station / network control is unavailable:
 
 ![AES50B Output Block Routing (Current DL16)](assets/images/aes50-b-output-block-routing.png)
 
-### Channel Assignment Reference [VERIFY: confirm MG16 monitor input channel]
+### Channel Assignment Reference
 
 | Channel | Name | Source | Color | Notes |
 | ---: | :--- | :--- | :--- | :--- |
@@ -95,10 +95,10 @@ Use this only if Mixing Station / network control is unavailable:
 | CH04 | SL POD | DL16 (AES50B-04) | White | AutoMixer Group X → Bus 03 |
 | CH05 | LAV1 | DL16 (AES50B-05) | Yellow | AutoMixer Group X → Bus 03 |
 | CH06 | LAV2 | DL16 (AES50B-06) | Yellow | AutoMixer Group X → Bus 03 |
-| CH07–13 | *(Spare / Monitor In)* | DL16 (AES50B-07–13) | Yellow | [VERIFY: exact input channel for MG16 discrete CP8 monitor feed] |
-| CH14 | *(Spare)* | DL16 (AES50B-14) | Yellow | Available |
-| CH15 | Choir L | DL16 (AES50B-15) | White | From Yamaha MG16 Main Out (bypasses AutoMixer) |
-| CH16 | Choir R | DL16 (AES50B-16) | White | From Yamaha MG16 Main Out (bypasses AutoMixer) |
+| CH07–13 | *(Spare)* | DL16 (AES50B-07–13) | Yellow | Available |
+| CH14 | Choir Monitor | DL16 (AES50B-14) | Yellow | Discrete Monitor/Aux Out from Yamaha MG16 → GEQ → DL16 Out 1 (CP8 Piano/Organ) |
+| CH15 | Choir L | DL16 (AES50B-15) | White | From Yamaha MG16 Main Out (bypasses AutoMixer → DL16 Out 6 to K12.2 Stage L/R) |
+| CH16 | Choir R | DL16 (AES50B-16) | White | From Yamaha MG16 Main Out (bypasses AutoMixer → DL16 Out 6 to K12.2 Stage L/R) |
 | CH17–32 | *(Future DL32)* | DL32 (AES50A-17–32) | Yellow | Reserved for Mechanical Room DL32 |
 | Aux 1–6 | *(Future DL32)* | DL32 (AES50A-01–06) | Green | Reserved for Mechanical Room DL32 |
 | Aux 7–8 | USB L / R | USB Return | Yellow | Local USB playback |
