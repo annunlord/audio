@@ -1,0 +1,24 @@
+services:
+  build:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app/workspace
+    command: ["npm", "run", "build"]
+
+  build-public:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app/workspace
+    command: ["npm", "run", "build:public"]
+
+  verify:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - .:/app/workspace
+    command: ["npm", "run", "verify"]

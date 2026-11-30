@@ -1,0 +1,223 @@
+<svg id="future-state-wiring" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 840" role="img" aria-labelledby="fut-title fut-desc">
+  <title id="fut-title">Desired Future State Physical Wire Diagram — Phase 2 Full Digital Zone System</title>
+  <desc id="fut-desc">Physical wiring diagram for Phase 2 showing Mechanical Room Midas DL32 on AES50-A feeding Crown CDi1000 amplifiers with discrete Matrix zones Z1-Z7, discrete stereo QSC K12.2 mains, discrete QSC CP8 Piano and Organ monitors, retained Yamaha MG16, SurgeX SX-1115-RT power sequencing, and future zero-fee wall panel controllers.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .zone { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; rx: 10; }
+      .zone-title { font: 700 15px "Liberation Sans", Arial, sans-serif; fill: #0f172a; }
+      .zone-sub { font: 600 11px "Liberation Sans", Arial, sans-serif; fill: #64748b; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 7; }
+      .box-core { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.5; rx: 7; }
+      .box-spk { fill: #f0fdf4; stroke: #15803d; stroke-width: 2; rx: 7; }
+      .box-mon { fill: #faf5ff; stroke: #7e22ce; stroke-width: 2; rx: 7; }
+      .box-pwr { fill: #fef2f2; stroke: #b91c1c; stroke-width: 2; rx: 7; }
+      .box-hoh { fill: #fefce8; stroke: #a16207; stroke-width: 2; rx: 7; }
+      .box-tbd { fill: #fffbeb; stroke: #d97706; stroke-width: 2; stroke-dasharray: 6 3; rx: 7; }
+      .title { font: 700 13px "Liberation Sans", Arial, sans-serif; fill: #0f172a; }
+      .sub { font: 500 11px "Liberation Sans", Arial, sans-serif; fill: #475569; }
+      .port { font: 700 10px "Liberation Mono", monospace; fill: #1e293b; }
+      .lbl { font: 700 10.5px "Liberation Sans", Arial, sans-serif; fill: #0f172a; }
+      .lbl-bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; rx: 3; }
+      .w-mic { fill: none; stroke: #2563eb; stroke-width: 2.4; }
+      .w-choir { fill: none; stroke: #15803d; stroke-width: 2.4; }
+      .w-mon { fill: none; stroke: #7e22ce; stroke-width: 2.4; }
+      .w-aes { fill: none; stroke: #0d9488; stroke-width: 3.5; }
+      .w-hoh { fill: none; stroke: #ca8a04; stroke-width: 2.4; }
+      .w-pwr { fill: none; stroke: #b91c1c; stroke-width: 2.2; stroke-dasharray: 6 3; }
+      .w-ctrl { fill: none; stroke: #d97706; stroke-width: 2; stroke-dasharray: 5 4; }
+      .w-spk { fill: none; stroke: #334155; stroke-width: 2.4; }
+    </style>
+    <marker id="f-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+    <marker id="f-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/></marker>
+    <marker id="f-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7e22ce"/></marker>
+    <marker id="f-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/></marker>
+    <marker id="f-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ca8a04"/></marker>
+    <marker id="f-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/></marker>
+    <marker id="f-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/></marker>
+    <marker id="f-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1400" height="840"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="14" width="1360" height="44" rx="6" fill="#1e3a8a"/>
+  <text x="36" y="42" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">DESIRED FUTURE STATE — PHYSICAL WIRE DIAGRAM (PHASE 2 FULL DIGITAL)</text>
+  <text x="1364" y="41" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="600" fill="#bfdbfe">FSR ML-800 Retired &bull; Discrete Zones &amp; Stereo &bull; SurgeX Sequenced</text>
+
+  <!-- ROOM ZONES -->
+  <rect class="zone" x="20" y="72" width="430" height="670"/>
+  <text class="zone-title" x="36" y="98">WORSHIP SPACE &amp; CHOIR AREA</text>
+  <text class="zone-sub" x="36" y="114">Discrete Stereo K12.2 Mains, Discrete CP8 Monitors &amp; Zero-Fee Wall Panel</text>
+
+  <rect class="zone" x="475" y="72" width="435" height="670"/>
+  <text class="zone-title" x="491" y="98">SACRISTY EQUIPMENT RACK &amp; WALL</text>
+  <text class="zone-sub" x="491" y="114">M32C Core, DL16 (AES50-B), PPA T35, SurgeX &amp; Zero-Fee Wall Control</text>
+
+  <rect class="zone" x="935" y="72" width="445" height="670"/>
+  <text class="zone-title" x="951" y="98">MECHANICAL ROOM (DL32 + CROWN AMPS)</text>
+  <text class="zone-sub" x="951" y="114">Midas DL32 (AES50-A), Discrete Matrix Zones Z1–Z7 &amp; Sequenced Power</text>
+
+  <!-- ==================== ZONE 1 DEVICES ==================== -->
+  <rect class="box" x="40" y="132" width="230" height="106"/>
+  <text class="title" x="54" y="154">Sanctuary Spoken-Word Mics</text>
+  <text class="sub" x="54" y="173">Ch 1–4: SR Pod, Chair, Altar, SL Pod</text>
+  <text class="sub" x="54" y="191">Ch 5–6: Wireless LAV1 &amp; LAV2</text>
+  <text class="port" x="54" y="212">6x Balanced XLR (Mic Level)</text>
+
+  <rect class="box" x="40" y="256" width="230" height="114"/>
+  <text class="title" x="54" y="278">Yamaha MG16 (Retained)</text>
+  <text class="sub" x="54" y="297">Choir musicians keep tactile control</text>
+  <text class="port" x="54" y="319">OUT L/R: Stereo Choir Mix (Ch 15–16)</text>
+  <text class="port" x="54" y="338">AUX 1/2: Discrete Piano &amp; Organ Mon</text>
+  <text class="sub" x="54" y="357">(Isolated from Spoken-Word AutoMix)</text>
+
+  <!-- Discrete Stereo K12.2 Mains -->
+  <rect class="box-spk" x="40" y="394" width="185" height="82"/>
+  <text class="title" x="52" y="416">QSC K12.2 — Stage Left</text>
+  <text class="sub" x="52" y="434">Discrete Left Channel</text>
+  <text class="port" x="52" y="454">Dedicated XLR Run (Main L)</text>
+
+  <rect class="box-spk" x="250" y="394" width="185" height="82"/>
+  <text class="title" x="262" y="416">QSC K12.2 — Stage Right</text>
+  <text class="sub" x="262" y="434">Discrete Right Channel</text>
+  <text class="port" x="262" y="454">Dedicated XLR Run (Main R)</text>
+
+  <!-- Discrete CP8 Monitors -->
+  <rect class="box-mon" x="40" y="498" width="185" height="82"/>
+  <text class="title" x="52" y="520">QSC CP8 — Piano</text>
+  <text class="sub" x="52" y="538">Independent Piano Mix + GEQ</text>
+  <text class="port" x="52" y="558">Dedicated XLR Monitor Out 1</text>
+
+  <rect class="box-mon" x="250" y="498" width="185" height="82"/>
+  <text class="title" x="262" y="520">QSC CP8 — Organ</text>
+  <text class="sub" x="262" y="538">Independent Organ Mix + GEQ</text>
+  <text class="port" x="262" y="558">Dedicated XLR Monitor Out 2</text>
+
+  <!-- Future Zero-Fee Wall Panel (Choir) -->
+  <rect class="box-tbd" x="40" y="610" width="395" height="110"/>
+  <text class="title" x="54" y="633">Future Wall Panel — Choir Area (Replaces ML-116)</text>
+  <text class="sub" x="54" y="653">&bull; Room combining + overall level control</text>
+  <text class="sub" x="54" y="671">&bull; Zero ongoing / subscription fees (hard requirement)</text>
+  <text class="port" x="54" y="693">WIRING: Reuse existing wallplate wire if feasible [VERIFY]</text>
+
+  <!-- ==================== ZONE 2 DEVICES ==================== -->
+  <rect class="box-core" x="498" y="132" width="390" height="122"/>
+  <text class="title" x="512" y="155">Midas M32C (1U Digital Mixer Core)</text>
+  <text class="sub" x="512" y="174">&bull; AutoMixer Grp X (Spoken Word) + Main Stereo Choir</text>
+  <text class="sub" x="512" y="192">&bull; Independent Matrix DSP (Z1–Z7) w/ Pre-Fader GEQs</text>
+  <text class="sub" x="512" y="210">&bull; Independent GEQ on Piano &amp; Organ CP8 Monitor Buses</text>
+  <text class="port" x="512" y="232">AES50-B &harr; Sacristy DL16 &nbsp;|&nbsp; AES50-A &harr; Mech Room DL32</text>
+
+  <rect class="box-core" x="498" y="286" width="390" height="150"/>
+  <text class="title" x="512" y="309">Midas DL16 Stagebox (Sacristy — AES50-B)</text>
+  <text class="sub" x="512" y="329">In 1–6: Sanctuary Mics &nbsp;|&nbsp; In 15–16: MG16 Stereo Main</text>
+  <text class="sub" x="512" y="347">In 7–8: MG16 Discrete Piano &amp; Organ Monitor Sends</text>
+  <text class="port" x="512" y="370">OUTPUTS (Sacristy / Sanctuary Local):</text>
+  <text class="sub" x="512" y="388">Out 1–2: Discrete Stereo K12.2 (Stage L &amp; Stage R)</text>
+  <text class="sub" x="512" y="405">Out 3–4: Discrete CP8 Monitors (Piano &amp; Organ)</text>
+  <text class="sub" x="512" y="422">Out 7: Compressed Mono &rarr; Williams Sound PPA T35</text>
+
+  <rect class="box-hoh" x="498" y="458" width="390" height="66"/>
+  <text class="title" x="512" y="480">Williams Sound PPA T35 (Hearing Assistance)</text>
+  <text class="port" x="512" y="501">IN: Dedicated Compressed Mono Bus (DL16 Out 7)</text>
+
+  <rect class="box-pwr" x="498" y="542" width="390" height="68"/>
+  <text class="title" x="512" y="564">SurgeX SX-1115-RT (Sacristy Rack Power)</text>
+  <text class="sub" x="512" y="583">Surge protection + Step 1 Sequenced Boot (M32C, DL16, PPA)</text>
+  <text class="port" x="512" y="599">Remote Turn-On trigger linked to Mechanical Room</text>
+
+  <rect class="box-tbd" x="498" y="628" width="390" height="92"/>
+  <text class="title" x="512" y="650">Future Sacristy Wall Panel (Replaces FSR Combiner)</text>
+  <text class="sub" x="512" y="669">Controls M32C Matrix room combining &amp; master levels</text>
+  <text class="port" x="512" y="690">Zero ongoing fees &bull; Reuse existing wire [VERIFY]</text>
+
+  <!-- ==================== ZONE 3 DEVICES ==================== -->
+  <rect class="box-core" x="958" y="132" width="400" height="170"/>
+  <text class="title" x="972" y="155">Midas DL32 Stagebox (Mechanical Room — AES50-A)</text>
+  <text class="sub" x="972" y="174">Replaces FSR ML-800; 32 In / 16 Discrete Matrix Outs</text>
+  <text class="port" x="972" y="196">OUTPUTS (User Out 1–16):</text>
+  <text class="sub" x="980" y="214">Out 1: Mtx 5 (Z6 Outdoors) &nbsp;&bull;&nbsp; Out 2: Mtx 6 (Z7 Lunchroom)</text>
+  <text class="sub" x="980" y="232">Out 3–4: Main L/R (Z1 Worship Space Mains/Ceiling)</text>
+  <text class="sub" x="980" y="250">Out 5–8: Mtx 1–4 (Z2 Gathering, Z3–Z5 MR A / B / C)</text>
+  <text class="sub" x="980" y="268">Aux In 1–6 &amp; In 17–32: Mech Room / Overflow Local Inputs</text>
+  <text class="port" x="972" y="289">AES50-A Shielded Cat5e/6 from Sacristy M32C</text>
+
+  <rect class="box" x="958" y="336" width="400" height="104"/>
+  <text class="title" x="972" y="359">Crown CDi1000 Amplifiers (Discrete Zone Channels)</text>
+  <text class="sub" x="972" y="378">Direct balanced inputs from DL32 — no analog combiner stage</text>
+  <text class="sub" x="972" y="396">Independent per-zone EQ, delay, &amp; level via M32C Matrices</text>
+  <text class="port" x="972" y="418">Powered via SurgeX Step 2 (On Last / Off First)</text>
+
+  <rect class="box" x="958" y="466" width="192" height="84"/>
+  <text class="title" x="970" y="488">Z1: Worship Space</text>
+  <text class="sub" x="970" y="506">Downward-Firing</text>
+  <text class="sub" x="970" y="522">Ceiling Speakers</text>
+  <text class="port" x="970" y="539">(Dedicated DSP)</text>
+
+  <rect class="box" x="1166" y="466" width="192" height="84"/>
+  <text class="title" x="1178" y="488">Z2–Z7: Discrete Zones</text>
+  <text class="sub" x="1178" y="506">Gathering, MR A/B/C,</text>
+  <text class="sub" x="1178" y="522">Outdoors &amp; Lunchroom</text>
+  <text class="port" x="1178" y="539">(Independent Matrices)</text>
+
+  <rect class="box-pwr" x="958" y="580" width="400" height="86"/>
+  <text class="title" x="972" y="603">SurgeX SX-1115-RT (Mechanical Room Power)</text>
+  <text class="sub" x="972" y="622">Sequenced turn-on for DL32 + Crown CDi1000 Amplifiers</text>
+  <text class="port" x="972" y="643">Eliminates turn-on thumps &amp; simplifies outage recovery</text>
+
+  <!-- ==================== WIRING CONNECTIONS ==================== -->
+  <!-- Mics -> DL16 -->
+  <path class="w-mic" d="M 270 185 H 460 V 326 H 498" marker-end="url(#f-blue)"/>
+  <rect class="lbl-bg" x="302" y="171" width="136" height="20"/>
+  <text class="lbl" x="370" y="185" text-anchor="middle">6x XLR Mic (Ch 1–6)</text>
+
+  <!-- MG16 Stereo & Monitors -> DL16 -->
+  <path class="w-choir" d="M 270 315 H 442 V 342 H 498" marker-end="url(#f-green)"/>
+  <path class="w-mon" d="M 270 338 H 428 V 356 H 498" marker-end="url(#f-purple)"/>
+
+  <!-- M32C <-> DL16 (AES50-B) -->
+  <path class="w-aes" d="M 693 254 V 286" marker-start="url(#f-teal)" marker-end="url(#f-teal)"/>
+  <rect class="lbl-bg" x="704" y="259" width="174" height="20"/>
+  <text class="lbl" x="791" y="273" text-anchor="middle">AES50-B (Shielded Cat5e/6)</text>
+
+  <!-- M32C <-> DL32 (AES50-A) -->
+  <path class="w-aes" d="M 888 192 H 958" marker-start="url(#f-teal)" marker-end="url(#f-teal)"/>
+  <rect class="lbl-bg" x="893" y="160" width="60" height="26"/>
+  <text class="lbl" x="923" y="172" text-anchor="middle">AES50-A</text>
+  <text class="lbl" x="923" y="183" text-anchor="middle">Cat5e/6</text>
+
+  <!-- Discrete Stereo K12.2 L & R from DL16 -->
+  <path class="w-choir" d="M 498 386 H 464 V 378 H 132 V 394" marker-end="url(#f-green)"/>
+  <path class="w-choir" d="M 464 378 H 342 V 394" marker-end="url(#f-green)"/>
+
+  <!-- Discrete CP8 Piano & Organ from DL16 -->
+  <path class="w-mon" d="M 498 406 H 470 V 486 H 132 V 498" marker-end="url(#f-purple)"/>
+  <path class="w-mon" d="M 470 486 H 342 V 498" marker-end="url(#f-purple)"/>
+
+  <!-- DL16 Out 7 -> PPA T35 -->
+  <path class="w-hoh" d="M 693 436 V 458" marker-end="url(#f-amber)"/>
+
+  <!-- SurgeX Remote Turn-On Link -->
+  <path class="w-pwr" d="M 888 576 H 922 V 622 H 958" marker-end="url(#f-red)"/>
+
+  <!-- Future Wall Panels -> M32C Control -->
+  <path class="w-ctrl" d="M 435 668 H 484 V 674 H 498" marker-end="url(#f-orange)"/>
+
+  <!-- DL32 -> Crown Amps -> Zones -->
+  <path class="w-spk" d="M 1158 302 V 336" marker-end="url(#f-slate)"/>
+  <path class="w-spk" d="M 1054 440 V 466" marker-end="url(#f-slate)"/>
+  <path class="w-spk" d="M 1262 440 V 466" marker-end="url(#f-slate)"/>
+
+  <!-- ==================== LEGEND ==================== -->
+  <rect x="20" y="758" width="1360" height="66" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="title" x="36" y="782">CABLE &amp; SIGNAL LEGEND (PHASE 2)</text>
+
+  <line class="w-mic" x1="36" y1="806" x2="76" y2="806"/><text class="sub" x="84" y="810">Mic XLR (Spoken Word)</text>
+  <line class="w-choir" x1="235" y1="806" x2="275" y2="806"/><text class="sub" x="283" y="810">Discrete Stereo K12.2 (XLR)</text>
+  <line class="w-mon" x1="455" y1="806" x2="495" y2="806"/><text class="sub" x="503" y="810">Discrete CP8 Monitors (GEQ)</text>
+  <line class="w-aes" x1="685" y1="806" x2="725" y2="806"/><text class="sub" x="733" y="810">AES50-A / B (Shielded Cat5e/6)</text>
+  <line class="w-spk" x1="925" y1="806" x2="965" y2="806"/><text class="sub" x="973" y="810">Discrete Amp / Speaker Zones</text>
+  <line class="w-pwr" x1="1155" y1="806" x2="1195" y2="806"/><text class="sub" x="1203" y="810">SurgeX Remote Seq.</text>
+  <line class="w-ctrl" x1="1155" y1="778" x2="1195" y2="778"/><text class="sub" x="1203" y="782">Future Wall Control (TBD)</text>
+</svg>

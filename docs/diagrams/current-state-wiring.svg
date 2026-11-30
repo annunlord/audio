@@ -1,0 +1,239 @@
+<svg id="current-state-wiring" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 840" role="img" aria-labelledby="cur-title cur-desc">
+  <title id="cur-title">Current State Physical Wire Diagram — Phase 1 Hybrid System</title>
+  <desc id="cur-desc">Physical wiring diagram showing Worship Space mics, Yamaha MG16, QSC K12.2 Stage Left and Right mains, QSC CP8 Piano and Organ monitors, Sacristy Midas DL16 and M32C, Williams Sound PPA T35, FSR wallplates, and Mechanical Room FSR ML-800 feeding ceiling speakers and overflow zones.</desc>
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .zone { fill: #f8fafc; stroke: #94a3b8; stroke-width: 2; rx: 10; }
+      .zone-title { font: 700 15px "Liberation Sans", Arial, sans-serif; fill: #0f172a; }
+      .zone-sub { font: 600 11px "Liberation Sans", Arial, sans-serif; fill: #64748b; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 2; rx: 7; }
+      .box-core { fill: #eff6ff; stroke: #1d4ed8; stroke-width: 2.5; rx: 7; }
+      .box-spk { fill: #f0fdf4; stroke: #15803d; stroke-width: 2; rx: 7; }
+      .box-mon { fill: #faf5ff; stroke: #7e22ce; stroke-width: 2; rx: 7; }
+      .box-fsr { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; rx: 7; }
+      .box-hoh { fill: #fefce8; stroke: #a16207; stroke-width: 2; rx: 7; }
+      .title { font: 700 13px "Liberation Sans", Arial, sans-serif; fill: #0f172a; }
+      .sub { font: 500 11px "Liberation Sans", Arial, sans-serif; fill: #475569; }
+      .port { font: 700 10px "Liberation Mono", monospace; fill: #1e293b; }
+      .lbl { font: 700 10.5px "Liberation Sans", Arial, sans-serif; fill: #0f172a; }
+      .lbl-bg { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; rx: 3; }
+      .w-mic { fill: none; stroke: #2563eb; stroke-width: 2.4; }
+      .w-choir { fill: none; stroke: #15803d; stroke-width: 2.4; }
+      .w-choir-thru { fill: none; stroke: #15803d; stroke-width: 2.4; stroke-dasharray: 7 4; }
+      .w-mon { fill: none; stroke: #7e22ce; stroke-width: 2.4; }
+      .w-mon-thru { fill: none; stroke: #7e22ce; stroke-width: 2.4; stroke-dasharray: 7 4; }
+      .w-aes { fill: none; stroke: #0d9488; stroke-width: 3.5; }
+      .w-mono { fill: none; stroke: #dc2626; stroke-width: 2.6; }
+      .w-hoh { fill: none; stroke: #ca8a04; stroke-width: 2.4; }
+      .w-ctrl { fill: none; stroke: #ea580c; stroke-width: 2; stroke-dasharray: 5 4; }
+      .w-spk { fill: none; stroke: #334155; stroke-width: 2.4; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/></marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7e22ce"/></marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488"/></marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ca8a04"/></marker>
+    <marker id="arr-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/></marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/></marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1400" height="840"/>
+
+  <!-- Header Banner -->
+  <rect x="20" y="14" width="1360" height="44" rx="6" fill="#0f172a"/>
+  <text x="36" y="42" font-family="Liberation Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#ffffff">CURRENT STATE — PHYSICAL WIRE DIAGRAM (PHASE 1 HYBRID)</text>
+  <text x="1364" y="41" text-anchor="end" font-family="Liberation Sans, Arial, sans-serif" font-size="12" font-weight="600" fill="#93c5fd">Annunciation of the Lord &bull; Decatur, AL</text>
+
+  <!-- ROOM ZONES -->
+  <!-- Zone 1: Worship Space & Choir -->
+  <rect class="zone" x="20" y="72" width="430" height="670"/>
+  <text class="zone-title" x="36" y="98">WORSHIP SPACE &amp; CHOIR AREA</text>
+  <text class="zone-sub" x="36" y="114">Microphones, Choir Sub-Mixer, QSC Mains/Monitors &amp; Choir Wallplate</text>
+
+  <!-- Zone 2: Sacristy Rack -->
+  <rect class="zone" x="475" y="72" width="450" height="670"/>
+  <text class="zone-title" x="491" y="98">SACRISTY EQUIPMENT RACK &amp; WALL</text>
+  <text class="zone-sub" x="491" y="114">Midas Digital Core, Stagebox, Hearing Assist &amp; Room Combiner Panel</text>
+
+  <!-- Zone 3: Mechanical Room -->
+  <rect class="zone" x="950" y="72" width="430" height="670"/>
+  <text class="zone-title" x="966" y="98">MECHANICAL ROOM &amp; CEILING ZONES</text>
+  <text class="zone-sub" x="966" y="114">Legacy FSR Room Combiner, Amplifiers &amp; Downward-Firing Speakers</text>
+
+  <!-- ==================== ZONE 1 DEVICES ==================== -->
+  <!-- Sanctuary Spoken Word Mics -->
+  <rect class="box" x="40" y="132" width="230" height="120"/>
+  <text class="title" x="54" y="155">Sanctuary Spoken-Word Mics</text>
+  <text class="sub" x="54" y="174">Ch 1: SR Podium &nbsp;&bull;&nbsp; Ch 2: Chair</text>
+  <text class="sub" x="54" y="192">Ch 3: Altar &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&bull;&nbsp; Ch 4: SL Podium</text>
+  <text class="sub" x="54" y="210">Ch 5: Wireless LAV1</text>
+  <text class="sub" x="54" y="228">Ch 6: Wireless LAV2</text>
+  <text class="port" x="54" y="244">6x Balanced XLR (Mic Level)</text>
+
+  <!-- Yamaha MG16 -->
+  <rect class="box" x="40" y="276" width="230" height="122"/>
+  <text class="title" x="54" y="299">Yamaha MG16 (Choir Sub-Mixer)</text>
+  <text class="sub" x="54" y="318">Choir Vocals, Piano, Organ &amp; Insts.</text>
+  <text class="sub" x="54" y="336">Hands-on local mix for musicians</text>
+  <text class="port" x="54" y="358">OUT A: Main Out (Choir Mix)</text>
+  <text class="port" x="54" y="378">OUT B: Discrete Monitor/Aux Out</text>
+
+  <!-- QSC K12.2 Mains (Mono Passthrough) -->
+  <rect class="box-spk" x="40" y="424" width="185" height="84"/>
+  <text class="title" x="52" y="446">QSC K12.2 #1</text>
+  <text class="sub" x="52" y="464">Choir Main — Stage Left</text>
+  <text class="port" x="52" y="482">IN: XLR Line (Mono)</text>
+  <text class="port" x="52" y="497">THRU: XLR Passthrough</text>
+
+  <rect class="box-spk" x="250" y="424" width="185" height="84"/>
+  <text class="title" x="262" y="446">QSC K12.2 #2</text>
+  <text class="sub" x="262" y="464">Choir Main — Stage Right</text>
+  <text class="port" x="262" y="482">IN: From Stage Left Thru</text>
+  <text class="port" x="262" y="497">(Mono Pair)</text>
+
+  <!-- QSC CP8 Monitors (Mono Passthrough) -->
+  <rect class="box-mon" x="40" y="532" width="185" height="84"/>
+  <text class="title" x="52" y="554">QSC CP8 #1</text>
+  <text class="sub" x="52" y="572">Piano Monitor</text>
+  <text class="port" x="52" y="590">IN: XLR w/ M32C GEQ</text>
+  <text class="port" x="52" y="605">THRU: XLR Passthrough</text>
+
+  <rect class="box-mon" x="250" y="532" width="185" height="84"/>
+  <text class="title" x="262" y="554">QSC CP8 #2</text>
+  <text class="sub" x="262" y="572">Organ Monitor</text>
+  <text class="port" x="262" y="590">IN: From Piano CP8 Thru</text>
+  <text class="port" x="262" y="605">(Mono Pair)</text>
+
+  <!-- FSR ML-116 Wallplate -->
+  <rect class="box-fsr" x="40" y="642" width="395" height="78"/>
+  <text class="title" x="54" y="664">FSR ML-116 Wallplate (Choir / Piano Area)</text>
+  <text class="sub" x="54" y="683">Controls Local Mixer ON/OFF &amp; Mic Control Enable</text>
+  <text class="port" x="54" y="704">Resets to OFF after power outage — see Tab 1</text>
+
+  <!-- ==================== ZONE 2 DEVICES ==================== -->
+  <!-- Midas M32C Core -->
+  <rect class="box-core" x="505" y="132" width="390" height="120"/>
+  <text class="title" x="520" y="155">Midas M32C (1U Digital Mixer Core)</text>
+  <text class="sub" x="520" y="174">&bull; Spoken Word: AutoMixer Grp X, HPF 124Hz, PEQ, 100:1 Limiter</text>
+  <text class="sub" x="520" y="192">&bull; Mono/Center Bus: Heavy 100:1 RMS Comp (FSR + PPA T35)</text>
+  <text class="sub" x="520" y="210">&bull; Choir Main: Bypasses AutoMixer &rarr; K12.2 Mains</text>
+  <text class="sub" x="520" y="228">&bull; Choir Monitor: Dedicated Graphic EQ (GEQ) &rarr; CP8 Monitors</text>
+  <text class="port" x="520" y="244">AES50-B (Active) &nbsp;|&nbsp; AES50-A (Future DL32) &nbsp;|&nbsp; USB Backup Port</text>
+
+  <!-- Midas DL16 Stagebox -->
+  <rect class="box-core" x="505" y="294" width="390" height="186"/>
+  <text class="title" x="520" y="317">Midas DL16 Stagebox (Sacristy — AES50-B)</text>
+  <text class="port" x="520" y="340">INPUTS (1–16):</text>
+  <text class="sub" x="530" y="357">In 1–6: Sanctuary Mics (Pods, Chair, Altar, Lavs)</text>
+  <text class="sub" x="530" y="374">In 15–16: Yamaha MG16 Main Out [VERIFY]</text>
+  <text class="sub" x="530" y="391">In [VERIFY]: Yamaha MG16 Discrete Monitor Out</text>
+  <text class="port" x="520" y="416">OUTPUTS (1–8):</text>
+  <text class="sub" x="530" y="433">Out 7: Mono Comp &rarr; PPA T35 &nbsp;|&nbsp; Out 8: Mono Comp &rarr; FSR ML-800</text>
+  <text class="sub" x="530" y="450">Out [VERIFY]: Choir Mono &rarr; K12.2 Stage Left</text>
+  <text class="sub" x="530" y="467">Out [VERIFY]: Monitor GEQ &rarr; CP8 Piano Monitor</text>
+
+  <!-- Williams Sound PPA T35 -->
+  <rect class="box-hoh" x="505" y="514" width="390" height="90"/>
+  <text class="title" x="520" y="537">Williams Sound PPA T35 (Hearing Assistance)</text>
+  <text class="sub" x="520" y="556">FM Broadcast Transmitter for Hard-of-Hearing Receivers</text>
+  <text class="port" x="520" y="576">IN: Compressed Mono Feed from DL16 Out 7 [VERIFY]</text>
+  <text class="sub" x="520" y="593">100:1 RMS Comp keeps whispers &amp; loud speech even</text>
+
+  <!-- Sacristy Room Combiner Wall Panel -->
+  <rect class="box-fsr" x="505" y="642" width="390" height="78"/>
+  <text class="title" x="520" y="664">Sacristy Wall Panel — Church &amp; Hall Room Combiner</text>
+  <text class="sub" x="520" y="683">Mix 1-2, 2-3, 3-4 buttons link Worship Space to Overflow Rooms</text>
+  <text class="port" x="520" y="704">Resets to UNCOMBINED after power outage — see Tab 1</text>
+
+  <!-- ==================== ZONE 3 DEVICES ==================== -->
+  <!-- FSR ML-800 -->
+  <rect class="box-fsr" x="980" y="294" width="370" height="130"/>
+  <text class="title" x="995" y="317">FSR ML-800 Room Combiner (Legacy)</text>
+  <text class="sub" x="995" y="338">Receives single Mono spoken-word feed from DL16</text>
+  <text class="sub" x="995" y="356">Combines/routes audio based on wallplate states</text>
+  <text class="port" x="995" y="380">AUDIO IN: Single Balanced XLR from DL16 Out 8</text>
+  <text class="port" x="995" y="399">CTRL IN: Low-voltage wiring from ML-116 &amp; Sacristy</text>
+
+  <!-- Amplifiers -->
+  <rect class="box" x="980" y="458" width="370" height="78"/>
+  <text class="title" x="995" y="481">Building Amplifiers (Crown CDi1000 / Legacy)</text>
+  <text class="sub" x="995" y="500">Drives distributed 70V / low-Z ceiling speaker zones</text>
+  <text class="port" x="995" y="520">Fed downstream of FSR ML-800 outputs</text>
+
+  <!-- Ceiling Speakers -->
+  <rect class="box" x="980" y="568" width="175" height="82"/>
+  <text class="title" x="992" y="590">Worship Space</text>
+  <text class="sub" x="992" y="608">Downward-Firing</text>
+  <text class="sub" x="992" y="624">Ceiling Speakers</text>
+  <text class="port" x="992" y="641">(Spoken Word)</text>
+
+  <rect class="box" x="1175" y="568" width="175" height="82"/>
+  <text class="title" x="1187" y="590">Overflow Zones</text>
+  <text class="sub" x="1187" y="608">Gathering Space,</text>
+  <text class="sub" x="1187" y="624">Meeting Rms A/B/C</text>
+  <text class="port" x="1187" y="641">(Via Combiner)</text>
+
+  <!-- ==================== WIRING CONNECTIONS ==================== -->
+  <!-- Sanctuary Mics -> DL16 In 1-6 -->
+  <path class="w-mic" d="M 270 192 H 462 V 352 H 505" marker-end="url(#arr-blue)"/>
+  <rect class="lbl-bg" x="302" y="178" width="142" height="20"/>
+  <text class="lbl" x="373" y="192" text-anchor="middle">6x XLR Mic (Ch 1–6)</text>
+
+  <!-- MG16 Main Out -> DL16 In 15-16 -->
+  <path class="w-choir" d="M 270 354 H 442 V 370 H 505" marker-end="url(#arr-green)"/>
+  <rect class="lbl-bg" x="290" y="339" width="136" height="20"/>
+  <text class="lbl" x="358" y="353" text-anchor="middle">MG16 Main (XLR)</text>
+
+  <!-- MG16 Monitor Out -> DL16 In -->
+  <path class="w-mon" d="M 270 378 H 426 V 390 H 505" marker-end="url(#arr-purple)"/>
+  <rect class="lbl-bg" x="284" y="382" width="136" height="20"/>
+  <text class="lbl" x="352" y="396" text-anchor="middle">MG16 Mon (Discrete)</text>
+
+  <!-- M32C <-> DL16 AES50-B -->
+  <path class="w-aes" d="M 700 252 V 294" marker-start="url(#arr-teal)" marker-end="url(#arr-teal)"/>
+  <rect class="lbl-bg" x="712" y="262" width="178" height="22"/>
+  <text class="lbl" x="801" y="277" text-anchor="middle">AES50-B (Shielded Cat5e/6)</text>
+
+  <!-- DL16 Out -> K12.2 Stage Left -> Stage Right -->
+  <path class="w-choir" d="M 505 448 H 458 V 412 H 132 V 424" marker-end="url(#arr-green)"/>
+  <path class="w-choir-thru" d="M 225 466 H 250" marker-end="url(#arr-green)"/>
+
+  <!-- DL16 Out -> CP8 Piano -> Organ -->
+  <path class="w-mon" d="M 505 466 H 468 V 520 H 132 V 532" marker-end="url(#arr-purple)"/>
+  <path class="w-mon-thru" d="M 225 574 H 250" marker-end="url(#arr-purple)"/>
+
+  <!-- DL16 Out 7 -> PPA T35 -->
+  <path class="w-hoh" d="M 700 480 V 514" marker-end="url(#arr-amber)"/>
+  <rect class="lbl-bg" x="710" y="487" width="150" height="20"/>
+  <text class="lbl" x="785" y="501" text-anchor="middle">DL16 Out 7 (Mono)</text>
+
+  <!-- DL16 Out 8 -> FSR ML-800 -->
+  <path class="w-mono" d="M 895 360 H 980" marker-end="url(#arr-red)"/>
+  <rect class="lbl-bg" x="900" y="328" width="76" height="26"/>
+  <text class="lbl" x="938" y="340" text-anchor="middle">DL16 Out 8</text>
+  <text class="lbl" x="938" y="351" text-anchor="middle">(Mono XLR)</text>
+
+  <!-- FSR Wallplates -> FSR ML-800 -->
+  <path class="w-ctrl" d="M 435 682 H 490 V 730 H 938 V 396 H 980" marker-end="url(#arr-orange)"/>
+  <path class="w-ctrl" d="M 895 682 H 938"/>
+
+  <!-- FSR ML-800 -> Amps -> Speakers -->
+  <path class="w-spk" d="M 1165 424 V 458" marker-end="url(#arr-slate)"/>
+  <path class="w-spk" d="M 1068 536 V 568" marker-end="url(#arr-slate)"/>
+  <path class="w-spk" d="M 1262 536 V 568" marker-end="url(#arr-slate)"/>
+
+  <!-- ==================== LEGEND ==================== -->
+  <rect x="20" y="758" width="1360" height="66" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text class="title" x="36" y="782">CABLE &amp; SIGNAL LEGEND</text>
+
+  <line class="w-mic" x1="36" y1="806" x2="76" y2="806"/><text class="sub" x="84" y="810">Mic XLR (Spoken Word)</text>
+  <line class="w-choir" x1="230" y1="806" x2="270" y2="806"/><text class="sub" x="278" y="810">Choir Mains (XLR)</text>
+  <line class="w-choir-thru" x1="400" y1="806" x2="440" y2="806"/><text class="sub" x="448" y="810">K12.2 XLR Passthrough</text>
+  <line class="w-mon" x1="595" y1="806" x2="635" y2="806"/><text class="sub" x="643" y="810">CP8 Monitor (GEQ)</text>
+  <line class="w-mon-thru" x1="770" y1="806" x2="810" y2="806"/><text class="sub" x="818" y="810">CP8 XLR Passthrough</text>
+  <line class="w-aes" x1="958" y1="806" x2="998" y2="806"/><text class="sub" x="1006" y="810">AES50 (Shielded Cat5e/6)</text>
+  <line class="w-mono" x1="1165" y1="806" x2="1205" y2="806"/><text class="sub" x="1213" y="810">Mono Feed / FSR</text>
+  <line class="w-ctrl" x1="1215" y1="778" x2="1255" y2="778"/><text class="sub" x="1263" y="782">FSR Wall Control</text>
+</svg>

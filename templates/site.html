@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{pageTitle}} — Annunciation of the Lord Audio System</title>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <a class="brand-title" href="index.html">Annunciation of the Lord</a>
+        <div class="brand-sub">Audio System Documentation Binder</div>
+      </div>
+      <nav aria-label="Binder Sections">
+        <ul class="nav-list">
+          {{navItems}}
+        </ul>
+      </nav>
+      <div class="pdf-cta">
+        <a class="pdf-btn" href="Annunciation-Audio-System-Binder.pdf" download>Download Printable Binder (PDF)</a>
+        <div class="build-meta">Updated {{buildDate}}</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="page-header">
+        <span class="tab-pill">{{tabLabel}}</span>
+        <span class="badge {{badgeClass}}">{{audienceLabel}}</span>
+      </div>
+      <article class="content">
+        {{content}}
+      </article>
+      <div class="page-footer-nav">
+        <div>{{prevLink}}</div>
+        <div>{{nextLink}}</div>
+      </div>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged diagram view">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
+    <div class="lightbox-inner" id="lightbox-content"></div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lbContent = document.getElementById('lightbox-content');
+    const lbClose = document.getElementById('lightbox-close');
+    function closeLb() { lightbox.classList.remove('open'); lbContent.innerHTML = ''; }
+    lbClose.addEventListener('click', closeLb);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLb(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+    document.querySelectorAll('.diagram-frame, .content img').forEach((el) => {
+      el.addEventListener('click', () => {
+        lbContent.innerHTML = '';
+        if (el.tagName === 'IMG') {
+          const clone = el.cloneNode(true);
+          clone.style.maxHeight = '85vh';
+          clone.style.cursor = 'default';
+          lbContent.appendChild(clone);
+        } else {
+          const svg = el.querySelector('svg');
+          if (svg) {
+            const clone = svg.cloneNode(true);
+            clone.style.width = '88vw';
+            clone.style.height = 'auto';
+            lbContent.appendChild(clone);
+          }
+        }
+        lightbox.classList.add('open');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+/* Print-first US Letter 3-Ring Binder Stylesheet */
+@page {
+  size: 8.5in 11in;
+  margin: 0.72in 0.55in 0.72in 0.85in; /* 0.85in left gutter for 3-ring binder holes */
+}
+
+@page cover {
+  size: 8.5in 11in;
+  margin: 0.75in 0.75in 0.75in 0.95in;
+}
+
+@page landscape {
+  size: 11in 8.5in;
+  margin: 0.5in 0.45in 0.55in 0.85in; /* 0.85in left gutter on landscape too */
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Liberation Sans", "DejaVu Sans", Arial, Helvetica, sans-serif;
+  color: #111827;
+  font-size: 9.8pt;
+  line-height: 1.45;
+}
+
+/* Cover Page */
+.cover-page {
+  page: cover;
+  break-after: page;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 9.2in;
+  border: 2px solid #1e3a8a;
+  padding: 0.55in;
+}
+
+.cover-kicker {
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1e3a8a;
+}
+
+.cover-title {
+  font-size: 28pt;
+  font-weight: 800;
+  line-height: 1.15;
+  margin: 0.25in 0 0.15in;
+  color: #0f172a;
+}
+
+.cover-subtitle {
+  font-size: 13pt;
+  color: #334155;
+  margin-bottom: 0.35in;
+}
+
+.cover-toc {
+  border-top: 2px solid #cbd5e1;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 0.22in 0;
+  margin: 0.2in 0;
+}
+.cover-toc h2 {
+  font-size: 11pt;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1e3a8a;
+  margin: 0 0 0.15in;
+  border: none;
+}
+.cover-toc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.07in 0;
+  border-bottom: 1px dotted #cbd5e1;
+  font-size: 10pt;
+}
+.cover-toc-row:last-child { border-bottom: none; }
+.cover-toc-tab { font-weight: 700; color: #1e3a8a; width: 0.75in; flex-shrink: 0; }
+.cover-toc-name { flex: 1; font-weight: 600; }
+.cover-toc-aud { font-size: 8.2pt; font-weight: 700; text-transform: uppercase; color: #475569; }
+
+.cover-footer {
+  font-size: 8.8pt;
+  color: #475569;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #cbd5e1;
+  padding-top: 0.15in;
+}
+
+/* Section / Tab Containers */
+.binder-section {
+  break-before: page;
+}
+
+.tab-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f172a;
+  color: #ffffff;
+  padding: 0.14in 0.2in;
+  border-radius: 4px;
+  margin-bottom: 0.2in;
+  break-after: avoid;
+}
+.tab-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 0.14in;
+}
+.tab-number {
+  background: #ffffff;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 9pt;
+  padding: 0.04in 0.1in;
+  border-radius: 3px;
+  letter-spacing: 0.04em;
+}
+.tab-title {
+  font-size: 13pt;
+  font-weight: 700;
+}
+.tab-audience {
+  font-size: 8pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.04in 0.1in;
+  border-radius: 3px;
+  border: 1px solid rgba(255,255,255,0.45);
+}
+.tab-banner.everyone { background: #14532d; }
+.tab-banner.expert { background: #7f1d1d; }
+.tab-banner.support { background: #1e3a8a; }
+.tab-banner.system { background: #1e293b; }
+.tab-banner.diagrams { background: #78350f; }
+
+/* Landscape full-page diagram sections */
+.landscape-section {
+  page: landscape;
+  break-before: page;
+  break-after: page;
+}
+.landscape-section h2 {
+  margin-top: 0;
+  font-size: 12pt;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 0.04in;
+  margin-bottom: 0.08in;
+}
+.landscape-section .diagram-frame {
+  border: 1px solid #94a3b8;
+  padding: 0.06in;
+  margin: 0.06in 0;
+}
+.landscape-section .diagram-frame svg {
+  width: auto;
+  max-width: 100%;
+  max-height: 5.8in;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.landscape-section p {
+  font-size: 8.5pt;
+  margin: 0.04in 0 0;
+}
+
+/* Typography */
+h1 { font-size: 15.5pt; margin: 0 0 0.12in; color: #0f172a; break-after: avoid; }
+h2 { font-size: 12pt; margin: 0.22in 0 0.08in; color: #1e3a8a; border-bottom: 1px solid #cbd5e1; padding-bottom: 0.03in; break-after: avoid; }
+h3 { font-size: 10.4pt; margin: 0.16in 0 0.06in; color: #0f172a; break-after: avoid; }
+p { margin: 0 0 0.09in; }
+ul, ol { margin: 0 0 0.1in; padding-left: 0.24in; }
+li { margin-bottom: 0.04in; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.1in 0 0.14in;
+  font-size: 8.6pt;
+  break-inside: avoid;
+}
+th, td {
+  border: 1px solid #94a3b8;
+  padding: 0.05in 0.08in;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #e2e8f0;
+  font-weight: 700;
+}
+
+code {
+  background: #f1f5f9;
+  padding: 0.01in 0.04in;
+  border-radius: 3px;
+  font-size: 8.6pt;
+  font-family: "Liberation Mono", "DejaVu Sans Mono", monospace;
+}
+
+img {
+  max-width: 100%;
+  max-height: 3.1in;
+  width: auto;
+  height: auto;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  display: block;
+  margin: 0.08in auto;
+  break-inside: avoid;
+}
+
+.diagram-frame {
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 0.08in;
+  margin: 0.1in 0;
+  break-inside: avoid;
+}
+.diagram-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.mermaid-diagram svg {
+  width: auto;
+  max-width: 100%;
+  max-height: 7.4in;
+  height: auto;
+  margin: 0 auto;
+}
+.diagram-hint { display: none; }
+
+.callout {
+  border-left: 4px solid #1e3a8a;
+  background: #f1f5f9;
+  padding: 0.09in 0.14in;
+  margin: 0.1in 0 0.13in;
+  border-radius: 0 4px 4px 0;
+  break-inside: avoid;
+}
+.callout-title {
+  font-weight: 700;
+  font-size: 8.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.04in;
+}
+.callout-warning, .callout-caution { border-left-color: #991b1b; background: #fef2f2; }
+.callout-warning .callout-title, .callout-caution .callout-title { color: #991b1b; }
+.callout-important { border-left-color: #b45309; background: #fffbeb; }
+.callout-important .callout-title { color: #92400e; }
+.callout-tip { border-left-color: #15803d; background: #f0fdf4; }
+.callout-tip .callout-title { color: #166534; }
+
+.verify-badge {
+  display: inline-block;
+  font-size: 7.5pt;
+  font-weight: 700;
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #d97706;
+  padding: 0.01in 0.05in;
+  border-radius: 3px;
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Annunciation of the Lord — Audio System Documentation Binder</title>
+  <link rel="stylesheet" href="binder.css" />
+</head>
+<body>
+  <section class="cover-page">
+    <div>
+      <div class="cover-kicker">Annunciation of the Lord Catholic Church &bull; Decatur, Alabama</div>
+      <h1 class="cover-title">Audio System<br/>Documentation Binder</h1>
+      <div class="cover-subtitle">
+        Operations, Non-Technical Troubleshooting, Support Contacts, System Architecture &amp; Wiring Reference
+      </div>
+
+      <div class="cover-toc">
+        <h2>Binder Tabs &amp; Quick Index</h2>
+        {{coverToc}}
+      </div>
+    </div>
+
+    <div>
+      <div class="callout callout-important">
+        <div class="callout-title">Need Help Right Before Mass?</div>
+        Start with <strong>Tab 0 (Pre-Service Checklist)</strong> and <strong>Tab 1 (Troubleshooting: For Everyone)</strong>.
+        If the problem is not resolved in 3 minutes, flip to <strong>Tab 2 (Support &amp; Escalation)</strong>.
+        Do not change settings in Tab 5 unless you are a designated Audio Tech.
+      </div>
+      <div class="cover-footer">
+        <div>Edition: {{editionLabel}}</div>
+        <div>Generated: {{buildDate}}</div>
+        <div>Source: github.com/annunlord/audio</div>
+      </div>
+    </div>
+  </section>
+
+  {{sections}}
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "annunlord-audio-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Audio system documentation binder and GitHub Pages site for Annunciation of the Lord (Decatur, AL)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:public": "node scripts/build.mjs --public",
+    "build:site": "node scripts/build.mjs --site-only",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "marked": "18.3.0",
+    "mermaid": "12.4.0",
+    "playwright": "1.52.0"
+  }
+}

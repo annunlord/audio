@@ -1,0 +1,19 @@
+{
+  "name": "Annunciation Audio Documentation",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/app/workspace",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/app/workspace,type=bind,consistency=cached",
+  "remoteUser": "pwuser",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bierner.markdown-mermaid",
+        "jock.svg",
+        "yzhang.markdown-all-in-one"
+      ]
+    }
+  }
+}
