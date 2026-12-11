@@ -37,8 +37,6 @@ Verify the Gathering Space and overflow rooms are mixed with the main worship sp
 3. Locate the wall panel behind the door labeled FSR / ML-116.
 4. Ensure the **Mix** buttons are all lit for Room A, Room B, Room C, and Gathering space. If they are not, press the Mix Buttons.
 
-TODO: Add labels for the buttons that are expected to be pressed
-
 ![Sacristy Church and Hall Room Combiner Wall Panel](assets/images/sacristy-combiner-marked.jpg)
 
 ### Step C: Check the Sacristy Rack & Safe Power Cycle
