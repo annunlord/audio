@@ -10,35 +10,54 @@
 
 ## 1. Emergency Power Outage Recovery
 
-When the building loses power (even for a brief flicker), the **FSR room-combining system defaults to OFF and UNCOMBINED**. Even if the microphones and digital mixer are working perfectly, **no spoken-word sound will reach the ceiling speakers until you reset the two wall panels below.**
+When the building loses power (even for a brief flicker), the **FSR room-combining system controlled by the panel in the sacristy and the wall plate by the piano defaults to OFF and UNCOMBINED**. Even if the microphones and digital mixer are working perfectly, **no spoken-word sound will reach the ceiling speakers until you reset the two wall panels below.**
 
-### Step 1: Reactivate the Local Mixer (Choir / Piano Area)
-Go to the **FSR ML-116 wallplate** located near the choir/piano area:
+### Step A: Check the Wall Plate (Near Choir / Piano Area)
 
-1. Press the **Mixer Control ON** button (the button with the **microphone icon**). Confirm the LED indicator lights up.
-2. Press the **LOCAL MIXER ON/OFF** button. This tells the building system to accept audio from the church microphones.
+1. Get the key which is on the tabernacle key chain.
+2. Go to the **FSR ML-116 wallplate** located near the choir/piano area:
+3. Press the **Mixer Control ON** button (the button with the **microphone icon**). Confirm the LED indicator lights up.
+4. Press the **LOCAL MIXER ON/OFF** button. This tells the building system to accept audio from the church microphones.
+5. Ignore the Music Note button. It does not matter.
+6. Make sure the level is at the level indicated.
+
+#### FSR ML-116 Wallplate near Choir
 
 ![FSR ML-116 Wallplate near Choir/Piano](assets/images/fsr-ml116.png)
 
-### Step 2: Recombine the Audio Zones (Sacristy)
-After a power outage, the Gathering Space and overflow rooms are disconnected from the main worship space. Go to the **Sacristy**:
+#### Make it look like this:
 
-1. Locate the wall panel labeled **CHURCH & HALL ROOM COMBINER**.
-2. Press the **Mix** buttons on the right side of the panel (e.g., **Mix 1-2**, **Mix 2-3**, **Mix 3-4**) for every adjacent space that should hear the Mass.
-3. Confirm the LEDs next to those buttons light up.
+![FSR ML-116 Wallplate near Choir/Piano](assets/images/fsr-ml116-piano.jpg)
 
-![Sacristy Church and Hall Room Combiner Wall Panel](assets/images/sacristy-combiner.jpg)
+### Step B: Check the Audio Zone Combiner (In Sacristy)
+Verify the Gathering Space and overflow rooms are mixed with the main worship space. 
 
-### Step 3: Check the Sacristy Rack & Safe Power Cycle
+1. Get the key which is on the tabernacle key chain which is the same as the one for the wallplate near the choir/piano area.
+2. Go to the **Sacristy**:
+3. Locate the wall panel behind the door labeled FSR / ML-116.
+4. Ensure the **Mix** buttons are all lit for Room A, Room B, Room C, and Gathering space. If they are not, press the Mix Buttons.
+
+TODO: Add labels for the buttons that are expected to be pressed
+
+![Sacristy Church and Hall Room Combiner Wall Panel](assets/images/sacristy-combiner-marked.jpg)
+
+### Step C: Check the Sacristy Rack & Safe Power Cycle
 If Steps 1 and 2 are complete and there is still **no spoken-word sound**, check the Sacristy equipment rack:
 
-1. Look at the **Midas DL16** stagebox in the rack. Confirm it is powered on and the **AES50** light on the front is solid **GREEN**.
-2. If the AES50 light is **RED**, **flashing**, or **dark**, perform a **Safe System Power Cycle**:
-   - Turn **OFF** the power switch on the **Midas M32C** and **Midas DL16** (or the rack power conditioner/strip).
+> [!TIP]
+> If you can't get to the rack, locate the power cord just to the right of the equipment cabinet above the countertop.
+> Unplug both of them and plug them back in to cycle all of this equipment's power.
+
+1. In the sacristy, above the choir mixer there is a small amount of equipment behind a padlock. That's the equipment for this step.
+2. Look at the **Midas DL16** stagebox pictured below. Confirm it is powered on and the green **AES50** light on the front next to "MIDAS" logo is solid **GREEN**.
+3. If the AES50 light is **RED**, **flashing**, or **dark**, perform a **Safe System Power Cycle**:
+   - Turn **OFF** the power switch on the **Midas M32C** and **Midas DL16** (or the rack power strip).
    - **Wait 15 full seconds.**
    - Turn **ON** the **Midas M32C** and **Midas DL16**.
    - Wait **30 seconds** for the system to boot. Confirm the DL16 **AES50** light turns solid **GREEN**.
    - Re-check Steps 1 and 2 on the FSR wall panels (in case power cycling affected them).
+
+![DL16 AES50 Light Locations](assets/images/AES50LightLocations-marked.jpg)
 
 ---
 
@@ -75,7 +94,7 @@ flowchart TD
 ### Symptom A: No Sound Anywhere in the Church
 1. Perform **Section 1 (Emergency Power Outage Recovery)** — both the Choir FSR wallplate and the Sacristy Room Combiner.
 2. Check the Sacristy rack: verify the **M32C** and **DL16** are powered on and the DL16 **AES50** LED is solid **GREEN**.
-3. If the AES50 LED is not green, perform the **Safe System Power Cycle** (Step 3 above).
+3. If the AES50 LED is not green, perform the **Safe System Power Cycle** (Step C above).
 4. If still silent, call the **Parish Audio Lead** (Tab 2).
 
 ### Symptom B: Spoken Word Mics Are Dead, But Choir Music Works
