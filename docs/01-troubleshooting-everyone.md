@@ -150,4 +150,4 @@ flowchart TD
 > [!CAUTION]
 > - **Do NOT** press buttons or turn knobs on the **Midas M32C** front panel.
 > - **Do NOT** unplug or swap cables on the back of the **DL16**, **M32C**, or **FSR ML-800**.
-> - **Do NOT** open **Mixing Station** on the iPad to adjust EQ, routing, or scenes unless you are a designated Audio Tech (see **Tab 5**).
+> - **Do NOT** open **Mixing Station** to adjust EQ, routing, or scenes unless you are a designated Audio Tech (see **Tab 5**).

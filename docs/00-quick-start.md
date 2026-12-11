@@ -3,7 +3,7 @@
 > [!TIP]
 > **Laminate This Page!** Keep this sheet at the very front of the binder for a quick 60-second check 15 minutes before every Mass or major service.
 
-The audio system is designed to be **"set and forget."** Under normal conditions, you do **not** need to touch the digital mixer or iPad. Just run through these 6 quick checks:
+The audio system is designed to be **"set and forget."** Under normal conditions, you do **not** need to touch the digital mixer. Just run through these 6 quick checks:
 
 | # | Location | What to Check | Ready State | If Not Ready |
 | :-: | :--- | :--- | :--- | :--- |

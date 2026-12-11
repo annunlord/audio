@@ -5,12 +5,12 @@
 
 ---
 
-## 1. Connecting to Mixing Station (iPad / Laptop)
+## 1. Connecting to Mixing Station (Laptop)
 
 Under normal operation, the M32C runs unattended. Connect only when diagnosing a technical fault, making a special-event override, or restoring a baseline scene.
 
 ### Network Connection
-- **Wireless (iPad/Tablet):** {{contacts.network.iot_vlan_note}}
+- **Wireless (Tablet):** {{contacts.network.iot_vlan_note}}
 - **Wired (Laptop):** Connect via Ethernet directly to the audio network jack in the Sacristy equipment rack.
 
 ### Launching Mixing Station
