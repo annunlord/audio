@@ -21,6 +21,8 @@ When the building loses power (even for a brief flicker), the **FSR room-combini
 5. Ignore the Music Note button. It does not matter.
 6. Make sure the level is at the level indicated.
 
+<div style="break-before: page; page-break-before: always;"></div>
+
 #### FSR ML-116 Wallplate near Choir
 
 ![FSR ML-116 Wallplate near Choir/Piano](assets/images/fsr-ml116.png)
@@ -56,6 +58,8 @@ If Steps 1 and 2 are complete and there is still **no spoken-word sound**, check
    - Re-check Steps 1 and 2 on the FSR wall panels (in case power cycling affected them).
 
 ![DL16 AES50 Light Locations](assets/images/AES50LightLocations-marked.jpg)
+
+<div style="break-before: page; page-break-before: always;"></div>
 
 ---
 
