@@ -29,7 +29,7 @@ When the building loses power (even for a brief flicker), the **FSR room-combini
 
 #### Make it look like this:
 
-![FSR ML-116 Wallplate near Choir/Piano](assets/images/fsr-ml116-piano.jpg)
+![FSR ML-116 Wallplate near Choir/Piano](assets/images/fsr-ml116-piano-2.jpg)
 
 ### Step B: Check the Audio Zone Combiner (In Sacristy)
 Verify the Gathering Space and overflow rooms are mixed with the main worship space. 
