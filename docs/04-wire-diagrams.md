@@ -10,7 +10,7 @@ This tab contains the physical wiring schematics for both the **Present (Current
 
 ![Current State Physical Wire Diagram](diagrams/current-state-wiring.svg)
 
-*Key notes: Spoken word runs through DL16 (In 1–6) → M32C → DL16 Out 8 → FSR ML-800 → ceiling speakers & overflow rooms. Choir mains (Yamaha MG16 Main → DL16 In 15–16 → M32C → DL16 Out 6 → QSC K12.2 Stage Left → Stage Right) and choir monitors (Yamaha MG16 Monitor → DL16 In 14 → M32C GEQ → DL16 Out 1 → QSC CP8 Piano → Organ) run via mono XLR passthroughs. Hearing assist (PPA T35) is fed from DL16 Out 7.*
+*Key notes: Spoken word runs through DL16 (In 1–6) → M32C → DL16 Out 8 → FSR ML-800 → ceiling speakers & overflow rooms. Choir mains (Yamaha MG16 Main → DL16 In 15–16 → M32C Bus 04 → DL16 Out 6 → QSC K12.2 Stage Left → Stage Right) and choir monitors (Yamaha MG16 Monitor → DL16 In 14 → M32C Bus 06 PEQ → DL16 Out 1 → QSC CP8 Piano → Organ) run via mono XLR passthroughs. Hearing assist (PPA T35) is fed from DL16 Out 7.*
 <!-- landscape-end -->
 
 <!-- landscape-start -->
@@ -32,20 +32,21 @@ flowchart LR
     end
 
     subgraph Proc["2. Channel Processing & EQ"]
-        MicDSP["Channel PEQ (HPF 124Hz +\nFeedback Notches)\n+ 100:1 Peak Limiter"]
-        ChoirDSP["Choir PEQ (HPF 124Hz)\n+ 100:1 Peak Limiter"]
-        MonGEQ["Dedicated Monitor\nGraphic EQ (GEQ)"]
+        MicDSP["Channel PEQ (HPF 59-124Hz +\nFeedback Notches)\n+ 100:1 Peak Limiter"]
+        ChoirDSP["Choir PEQ\n+ 100:1 Peak Limiter"]
+        MonDSP["Ch 14 PEQ (HPF 42Hz)\n+ 100:1 Peak Limiter"]
     end
 
     subgraph Mix["3. AutoMix & Subgroups"]
         AMix{"AutoMixer\nGroup X"}
-        Bus3["Bus 03:\nChurch Mics"]
-        ChoirBus["Choir Bus\n(Bypasses AutoMixer)"]
+        Bus3["Bus 03: Church Mics\nFX8 31-Band GEQ (Pre)"]
+        ChoirBus["Bus 04: Church Mains\n(PEQ, Bypasses AutoMixer)"]
+        MonBus["Bus 06: Choir MON\n6-Band Feedback PEQ"]
     end
 
     subgraph Masters["4. Master Buses & Final Processing"]
         MonoBus["Mono/Center Bus\nHeavy RMS Comp (100:1)"]
-        MainLR["Main L/R Bus\nFX8 GEQ Insert"]
+        MainLR["Main L/R Bus (Church)\n(Phase 2 / DL32)"]
     end
 
     subgraph PhysOut["5. Physical Outputs (Current Phase 1)"]
@@ -58,6 +59,6 @@ flowchart LR
     Mics --> MicDSP --> AMix --> Bus3
     Bus3 --> MonoBus & MainLR
     MG16Main --> ChoirDSP --> ChoirBus --> OutK12
-    MG16Mon --> MonGEQ --> OutCP8
+    MG16Mon --> MonDSP --> MonBus --> OutCP8
     MonoBus --> OutFSR & OutPPA
 ```

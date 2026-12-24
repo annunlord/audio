@@ -97,7 +97,7 @@
   <rect class="box-mon" x="40" y="532" width="185" height="84"/>
   <text class="title" x="52" y="554">QSC CP8 #1</text>
   <text class="sub" x="52" y="572">Piano Monitor</text>
-  <text class="port" x="52" y="590">IN: XLR w/ M32C GEQ</text>
+  <text class="port" x="52" y="590">IN: XLR w/ M32C PEQ</text>
   <text class="port" x="52" y="605">THRU: XLR Passthrough</text>
 
   <rect class="box-mon" x="250" y="532" width="185" height="84"/>
@@ -116,10 +116,10 @@
   <!-- Midas M32C Core -->
   <rect class="box-core" x="505" y="132" width="390" height="120"/>
   <text class="title" x="520" y="155">Midas M32C (1U Digital Mixer Core)</text>
-  <text class="sub" x="520" y="174">&bull; Spoken Word: AutoMixer Grp X, HPF 124Hz, PEQ, 100:1 Limiter</text>
+  <text class="sub" x="520" y="174">&bull; Spoken Word: AutoMixer Grp X, PEQ, Limiter, Bus 03 FX8 GEQ</text>
   <text class="sub" x="520" y="192">&bull; Mono/Center Bus: Heavy 100:1 RMS Comp (FSR + PPA T35)</text>
-  <text class="sub" x="520" y="210">&bull; Choir Main: Bypasses AutoMixer &rarr; K12.2 Mains</text>
-  <text class="sub" x="520" y="228">&bull; Choir Monitor: Dedicated Graphic EQ (GEQ) &rarr; CP8 Monitors</text>
+  <text class="sub" x="520" y="210">&bull; Choir Main: Bus 04 (Bypasses AutoMixer) &rarr; K12.2 Mains</text>
+  <text class="sub" x="520" y="228">&bull; Choir Monitor: Ch 14 + Bus 06 6-Band PEQ &rarr; CP8 Monitors</text>
   <text class="port" x="520" y="244">AES50-B (Active) &nbsp;|&nbsp; AES50-A (Future DL32) &nbsp;|&nbsp; USB Backup Port</text>
 
   <!-- Midas DL16 Stagebox -->
@@ -131,8 +131,8 @@
   <text class="sub" x="530" y="391">In 14: Yamaha MG16 Discrete Monitor Out</text>
   <text class="port" x="520" y="416">OUTPUTS (1–8):</text>
   <text class="sub" x="530" y="433">Out 7: Mono Comp &rarr; PPA T35 &nbsp;|&nbsp; Out 8: Mono Comp &rarr; FSR ML-800</text>
-  <text class="sub" x="530" y="450">Out 6: Choir Mono &rarr; K12.2 Stage Left</text>
-  <text class="sub" x="530" y="467">Out 1: Monitor GEQ &rarr; CP8 Piano Monitor</text>
+  <text class="sub" x="530" y="450">Out 6: Bus 04 (Choir) &rarr; K12.2 Stage Left</text>
+  <text class="sub" x="530" y="467">Out 1: Bus 06 (Choir MON) &rarr; CP8 Piano Monitor</text>
 
   <!-- Williams Sound PPA T35 -->
   <rect class="box-hoh" x="505" y="514" width="390" height="90"/>
@@ -205,7 +205,7 @@
   <!-- DL16 Out 1 -> CP8 Piano -> Organ -->
   <path class="w-mon" d="M 505 466 H 468 V 520 H 132 V 532" marker-end="url(#arr-purple)"/>
   <rect class="lbl-bg" x="256" y="510" width="114" height="18"/>
-  <text class="lbl" x="313" y="522" text-anchor="middle">DL16 Out 1 (GEQ)</text>
+  <text class="lbl" x="313" y="522" text-anchor="middle">DL16 Out 1 (PEQ)</text>
   <path class="w-mon-thru" d="M 225 574 H 250" marker-end="url(#arr-purple)"/>
 
   <!-- DL16 Out 7 -> PPA T35 -->
@@ -235,7 +235,7 @@
   <line class="w-mic" x1="36" y1="806" x2="76" y2="806"/><text class="sub" x="84" y="810">Mic XLR (Spoken Word)</text>
   <line class="w-choir" x1="230" y1="806" x2="270" y2="806"/><text class="sub" x="278" y="810">Choir Mains (XLR)</text>
   <line class="w-choir-thru" x1="400" y1="806" x2="440" y2="806"/><text class="sub" x="448" y="810">K12.2 XLR Passthrough</text>
-  <line class="w-mon" x1="595" y1="806" x2="635" y2="806"/><text class="sub" x="643" y="810">CP8 Monitor (GEQ)</text>
+  <line class="w-mon" x1="595" y1="806" x2="635" y2="806"/><text class="sub" x="643" y="810">CP8 Monitor (PEQ)</text>
   <line class="w-mon-thru" x1="770" y1="806" x2="810" y2="806"/><text class="sub" x="818" y="810">CP8 XLR Passthrough</text>
   <line class="w-aes" x1="958" y1="806" x2="998" y2="806"/><text class="sub" x="1006" y="810">AES50 (Shielded Cat5e/6)</text>
   <line class="w-mono" x1="1165" y1="806" x2="1205" y2="806"/><text class="sub" x="1213" y="810">Mono Feed / FSR</text>

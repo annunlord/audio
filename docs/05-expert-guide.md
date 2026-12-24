@@ -35,8 +35,8 @@ If routing, EQ, or fader levels were altered for a special event or accidentally
 ### Method B: Hardware USB Fallback (Direct on M32C Front Panel)
 Use this only if Mixing Station / network control is unavailable:
 
-> [!WARNING]
-> **Historical Backup Notice:** The `backup/usb/M32C_1970-01-01_00h00/console.bak` currently stored in this repository is dated **2023-12-02** (predating LAV1/LAV2 and the CP8 monitor GEQ routing). **Export a fresh `console.bak` / `.shw` from the live M32C and commit it to `backup/usb/` before relying on Method B.** [VERIFY: refresh USB backup]
+> [!NOTE]
+> **Verified Console Backup:** `backup/usb/M32C_1970-01-01_00h00/console.bak` in this repository is the deployed console backup dated **2026-12-21** (M32C Firmware `4.09`, `M32C-09-6D-3D`), including `LAV1`/`LAV2`, `Bus 03` (`FX8` GEQ), `Bus 04` (`Church Mains`), and `Bus 06` (`Choir MON`) routing.
 
 1. Copy the verified current `console.bak` (or `.shw` file) to the root directory of a **FAT32-formatted** USB flash drive.
 2. Insert the USB drive into the front USB port on the **Midas M32C** in the Sacristy rack.
@@ -60,7 +60,7 @@ Use this only if Mixing Station / network control is unavailable:
 | Fault | Diagnostic Steps |
 | :--- | :--- |
 | **DL16 AES50 LED is Red or Flashing** | 1. Verify M32C clock source is set to **Internal (48 kHz)** (`Setup → Config`).<br>2. Confirm the shielded Cat5e/6 cable with etherCON shells is seated in **M32C AES50-B** ↔ **DL16 AES50-A**.<br>3. Inspect cable for bent pins or unshielded patch cords (AES50 requires shielded STP cable with grounded shells to prevent ESD drops). |
-| **CP8 Monitors Feeding Back** | Open the assigned **Graphic EQ (GEQ)** insert on the CP8 monitor path in Mixing Station, identify the ringing frequency via RTA, and notch carefully without cutting more than needed. |
+| **CP8 Monitors Feeding Back** | Open **Bus 06 (`Choir MON`)** (6-band PEQ) or **Ch 14 (`Choir Mon In`)** (4-band PEQ) in Mixing Station, identify the ringing frequency via RTA, and notch carefully without cutting more than needed. |
 | **Spoken Word Ducking Unexpectedly** | Check **AutoMixer Group X** assignments—verify that **only** spoken-word mics (Ch 1–6) are in Group X and that choir/music inputs are **excluded**. |
 | **Hearing Assist (PPA T35) Distorted or Quiet** | Check **Mono/Center** bus RMS compressor (`100:1` ratio, `-35.0 dB` threshold) and verify the input level trim on the front of the PPA T35 is not clipping. |
 
@@ -68,8 +68,8 @@ Use this only if Mixing Station / network control is unavailable:
 
 ## 5. M32C Routing & Configuration Reference
 
-> [!IMPORTANT]
-> The tables and screenshots below were migrated from the previous `CONFIGURING.md` and should be audited against the live M32C scene to confirm exact channel/output assignments for the K12.2 choir mains and CP8 monitor GEQ path. [VERIFY: audit live M32C routing]
+> [!NOTE]
+> The channel, bus, and signal-processing tables below reflect the deployed **2026-12-21** M32C console backup (`backup/usb/M32C_1970-01-01_00h00/console.bak`).
 
 ### AES50 Stagebox Topology
 - **AES50-B (Current — Sacristy DL16):** Handles sanctuary wireless/wired inputs, Yamaha MG16 choir main & monitor inputs, PPA T35 output, FSR ML-800 mono output, K12.2 mono main output, and CP8 mono monitor output.
@@ -89,16 +89,16 @@ Use this only if Mixing Station / network control is unavailable:
 
 | Channel | Name | Source | Color | Notes |
 | ---: | :--- | :--- | :--- | :--- |
-| CH01 | SR POD | DL16 (AES50B-01) | White | AutoMixer Group X → Bus 03 |
-| CH02 | Chair | DL16 (AES50B-02) | White | AutoMixer Group X → Bus 03 |
-| CH03 | Altar | DL16 (AES50B-03) | White | AutoMixer Group X → Bus 03 (deep notches -12.2 dB @ 306 Hz & 990 Hz) |
-| CH04 | SL POD | DL16 (AES50B-04) | White | AutoMixer Group X → Bus 03 |
-| CH05 | LAV1 | DL16 (AES50B-05) | Yellow | AutoMixer Group X → Bus 03 |
-| CH06 | LAV2 | DL16 (AES50B-06) | Yellow | AutoMixer Group X → Bus 03 |
+| CH01 | SR POD | DL16 (AES50B-01) | White | HPF 59 Hz, AutoMixer Group X → Bus 03 (also -43 dB send to Bus 06) |
+| CH02 | Chair | DL16 (AES50B-02) | White | HPF 68 Hz, AutoMixer Group X → Bus 03 (also -43 dB send to Bus 06) |
+| CH03 | Altar | DL16 (AES50B-03) | White | HPF 82 Hz, AutoMixer Group X → Bus 03 (feedback notches @ 276 Hz, 532 Hz, 991 Hz, 2.89 kHz) |
+| CH04 | SL POD | DL16 (AES50B-04) | White | HPF 59 Hz, AutoMixer Group X → Bus 03 (feedback notches @ 232 Hz & 633 Hz) |
+| CH05 | LAV1 | DL16 (AES50B-05) | White | HPF 124 Hz, AutoMixer Group X → Bus 03 (also -43 dB send to Bus 06) |
+| CH06 | LAV2 | DL16 (AES50B-06) | White | HPF 124 Hz, AutoMixer Group X → Bus 03 (also -43 dB send to Bus 06) |
 | CH07–13 | *(Spare)* | DL16 (AES50B-07–13) | Yellow | Available |
-| CH14 | Choir Monitor | DL16 (AES50B-14) | Yellow | Discrete Monitor/Aux Out from Yamaha MG16 → GEQ → DL16 Out 1 (CP8 Piano/Organ) |
-| CH15 | Choir L | DL16 (AES50B-15) | White | From Yamaha MG16 Main Out (bypasses AutoMixer → DL16 Out 6 to K12.2 Stage L/R) |
-| CH16 | Choir R | DL16 (AES50B-16) | White | From Yamaha MG16 Main Out (bypasses AutoMixer → DL16 Out 6 to K12.2 Stage L/R) |
+| CH14 | Choir Mon In | DL16 (AES50B-14) | White | HPF 42 Hz, 4-band PEQ → Bus 06 (`Choir MON`, 6-band PEQ) → DL16 Out 1 (CP8 Piano/Organ) |
+| CH15 | Choir L | DL16 (AES50B-15) | White | From Yamaha MG16 Main Out (linked stereo; bypasses AutoMixer → Bus 04 `Church Mains` → DL16 Out 6 to K12.2 Stage L/R) |
+| CH16 | Choir R | DL16 (AES50B-16) | White | From Yamaha MG16 Main Out (linked stereo; bypasses AutoMixer → Bus 04 `Church Mains` → DL16 Out 6 to K12.2 Stage L/R) |
 | CH17–32 | *(Future DL32)* | DL32 (AES50A-17–32) | Yellow | Reserved for Mechanical Room DL32 |
 | Aux 1–6 | *(Future DL32)* | DL32 (AES50A-01–06) | Green | Reserved for Mechanical Room DL32 |
 | Aux 7–8 | USB L / R | USB Return | Yellow | Local USB playback |
@@ -116,12 +116,13 @@ Use this only if Mixing Station / network control is unavailable:
 | **Z7** | Lunchroom / Cafeteria | Matrix 6 | Not discrete | Dedicated DL32 Out 2 |
 
 ### Signal Processing Summary
-- **Channel HPF:** ~124 Hz on spoken-word and choir channels to remove HVAC rumble and proximity boom.
-- **Channel Dynamics:** Brickwall peak limiting (`100:1` ratio) on spoken-word and choir channels to catch mic taps and transients.
-- **Main L/R Insert:** `FX8 (Dual GEQ)` Post-Fader for worship space feedback rejection (cuts up to -15 dB in low/low-mid build-up).
-- **Matrix 1–4 Inserts:** `FX6` & `FX7 (Dual GEQs)` Pre-Fader for independent overflow room ringing-out.
-- **CP8 Monitor GEQ:** Dedicated GEQ on the discrete monitor feed from Yamaha MG16 → DL16 → CP8 Piano/Organ [VERIFY: confirm FX slot number].
-- **Mono/Center Bus:** Heavy RMS Compression (`100:1` ratio, `-35.0 dB` threshold) feeding FSR ML-800 and Williams Sound PPA T35.
+- **Channel HPF:** `59–82 Hz` on wired spoken-word mics (Ch 1–4), `124 Hz` on wireless lavaliers (Ch 5–6), and `42 Hz` on `Choir Mon In` (Ch 14); HPF is off on `Choir L/R` (Ch 15–16).
+- **Channel Dynamics:** Brickwall peak limiting (`100:1` ratio) on spoken-word mics (`-26.5 dB` threshold) and choir inputs Ch 14–16 (`-20.0 dB` threshold) to catch mic taps and transients.
+- **Church Mics Subgroup (`Bus 03`) Insert:** `FX8 (31-band GEQ, FX8L)` **Pre-Fader** for worship space feedback rejection (cuts up to `-15.0 dB` in low/low-mid build-up). Main L/R insert is **OFF**.
+- **Choir Mains (`Bus 04: Church Mains`):** Subgroup for `Choir L/R` (Ch 15–16, bypassing AutoMixer) with 6-band PEQ (`-3.5 dB` @ 232 Hz) feeding DL16 Out 6 (QSC K12.2 Stage L/R).
+- **Choir Monitors (`Bus 06: Choir MON`):** Post-fader bus fed by Ch 14 (`Choir Mon In`, `0.0 dB` send) plus a nominal `-43 dB` spoken-word send, with 6-band PEQ feedback notches (202 Hz, 286 Hz, 752 Hz, 1.02 kHz, 1.35 kHz, 5.57 kHz) feeding DL16 Out 1 (QSC CP8 Piano/Organ).
+- **Matrix 1–4 Inserts:** `FX6` & `FX7 (Dual GEQs)` Pre-Fader for independent overflow room ringing-out (Phase 2 / DL32).
+- **Mono/Center Bus (`Headphones`):** Heavy RMS Compression (`100:1` ratio, `-35.0 dB` threshold) feeding both DL16 Out 7 (Williams Sound PPA T35) and DL16 Out 8 (FSR ML-800).
 
 ---
 

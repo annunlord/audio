@@ -11,7 +11,7 @@ This section documents how the Annunciation of the Lord audio system evolved, ho
 | **Core Mixing** | Legacy analog mixer DN-312X | **Midas M32C** (Sacristy) + **DL16** (AES50B) | **Midas M32C** + **DL16** (AES50B) + **DL32** (Mechanical Room, AES50A) |
 | **Spoken Word** | Analog mixer → FSR ML-800 → Downward-firing ceiling speakers | Mics → DL16 → M32C (AutoMixer) → Mono feed → **FSR ML-800** → Ceiling speakers | Mics → DL16 → M32C → **DL32 discrete Matrix outs** → Crown CDi1000 amps → Ceiling speakers |
 | **Choir Mains** | Shared with ceiling speakers (limited headroom & clarity) | **Yamaha MG16** → DL16 → M32C → DL16 Out → **QSC K12.2 (Stage L)** → *XLR thru* → **K12.2 (Stage R)** *(Mono)* | **Yamaha MG16** → DL16 → M32C → **Discrete Stereo L/R** to K12.2 Stage Left & Stage Right |
-| **Choir Monitors** | None / ad-hoc by the organ | **Yamaha MG16 Monitor Out** → DL16 → M32C **(Graphic EQ)** → DL16 Out → **QSC CP8 (Piano)** → *XLR thru* → **CP8 (Organ)** *(Mono)* | **Discrete monitor outputs** for CP8 Piano & CP8 Organ (independent mix/EQ per position) |
+| **Choir Monitors** | None / ad-hoc by the organ | **Yamaha MG16 Monitor Out** → DL16 → M32C **(6-Band PEQ)** → DL16 Out → **QSC CP8 (Piano)** → *XLR thru* → **CP8 (Organ)** *(Mono)* | **Discrete monitor outputs** for CP8 Piano & CP8 Organ (independent mix/EQ per position) |
 | **Room Combining** | **FSR ML-800** + ML-116 & Sacristy wall panels | **FSR ML-800** + ML-116 & Sacristy wall panels *(still active)* | **M32C Matrices (Z1–Z7)** + **Zero-fee replacement wall panels** *(reusing existing wiring if feasible)* |
 | **Hearing Assist** | Legacy feed from the Mono out on the DN-312X   | **Williams Sound PPA T35** fed from heavily compressed M32C Mono bus (DL16 Out 7) | **Williams Sound PPA T35** fed from dedicated compressed Mono output |
 | **Power Control** | Unsequenced/un surge protected AC power  | Manual switches / existing rack power | **SurgeX SX-1115-RT** power conditioning & remote turn-on sequencing |
@@ -41,17 +41,17 @@ The system is currently in **Phase 1 (Hybrid Transitional)**: digital mixing and
 ### Current Signal Paths
 1. **Spoken Word Path (Ceiling Speakers & Overflow):**
    - Podiums (`SR POD`, `SL POD`), `Chair`, `Altar`, and Wireless Lavaliers (`LAV1`, `LAV2`) connect to the **Sacristy Midas DL16** (`AES50B`).
-   - Inside the **M32C**, channels 1–6 pass through a ~124 Hz high-pass filter, feedback notch PEQs, 100:1 peak limiters, and **AutoMixer Group X** into **Bus 03 (Church Mics)**.
+   - Inside the **M32C**, channels 1–6 pass through high-pass filters (59–82 Hz on wired mics, 124 Hz on lavs), feedback notch PEQs, 100:1 peak limiters, and **AutoMixer Group X** into **Bus 03 (Church Mics)**, which has **FX8 (31-band GEQ)** inserted pre-fader.
    - The heavily compressed **Mono/Center** bus feeds **DL16 Output 8**, which runs via single XLR to the **FSR ML-800** in the Mechanical Room, driving the downward-firing ceiling speakers and combined overflow zones.
 2. **Hearing Assistance Path:**
    - **DL16 Output 7** sends the heavily compressed **Mono/Center** bus to the **Williams Sound PPA T35** transmitter so whispered prayers and loud speech are broadcast at a consistent volume.
 3. **Choir Mains Path (Mono via XLR Passthrough):**
    - Choir microphones and instruments are mixed locally by the musicians on the **Yamaha MG16** sub-mixer.
-   - The MG16 **Main Out** feeds the **Sacristy DL16 Input 15 & 16** → **M32C** → **DL16 Output 6** → **QSC K12.2 (Stage Left)** → *XLR passthrough* → **QSC K12.2 (Stage Right)**.
+   - The MG16 **Main Out** feeds the **Sacristy DL16 Input 15 & 16** → **M32C** (**Bus 04: Church Mains**) → **DL16 Output 6** → **QSC K12.2 (Stage Left)** → *XLR passthrough* → **QSC K12.2 (Stage Right)**.
    - Choir inputs bypass the spoken-word AutoMixer so continuous music never ducks the priest's or reader's microphone.
-4. **Choir Monitor Path (Mono via XLR Passthrough with M32C GEQ):**
+4. **Choir Monitor Path (Mono via XLR Passthrough with M32C EQ):**
    - The Yamaha MG16 sends a **discrete monitor/aux feed** into the **Sacristy DL16 Input 14**.
-   - The **M32C** applies a dedicated **Graphic EQ (GEQ)** to ring out monitor feedback and routes it out of a **DL16 Output 1** → **QSC CP8 #1 (Piano Monitor)** → *XLR passthrough* → **QSC CP8 #2 (Organ Monitor)**.
+   - The **M32C** applies channel PEQ (42 Hz HPF, 100:1 peak limiter, 4-band PEQ) and **Bus 06 (Choir MON)** 6-band parametric EQ to ring out monitor feedback, then routes it out of **DL16 Output 1** → **QSC CP8 #1 (Piano Monitor)** → *XLR passthrough* → **QSC CP8 #2 (Organ Monitor)**.
 
 *(See **Tab 4** for the full-page Current State Physical Wire Diagram.)*
 
@@ -92,7 +92,7 @@ The goal of Phase 2 is to eliminate the aging FSR ML-800 bottleneck, unlock full
 | **"Set and Forget" AutoMixer (Group X) for Spoken Word** | Parishes rely on non-technical volunteers rather than a full-time sound engineer at every Mass. Gain-sharing AutoMixing automatically turns down unused sanctuary mics, dramatically increasing gain-before-feedback with zero human intervention. |
 | **Separate Choir Speakers (QSC K12.2) from Spoken-Word Ceiling Speakers** | Downward-firing ceiling speakers optimize speech intelligibility across pews, while directional QSC K12.2 mains deliver musical clarity, fullness, and front-of-room localization for the choir without muddying spoken word. |
 | **Keep the Physical Yamaha MG16 for the Choir** | Musicians need instant, tactile fader access during rehearsal and Mass. Giving them a dedicated analog sub-mixer empowers them to balance choir/instruments locally while keeping sanctuary spoken-word channels completely isolated and protected on the M32C. |
-| **Route Choir Monitors (CP8) through DL16 → M32C Graphic EQ** | Routing the MG16's discrete monitor send through the DL16 allows the M32C's 31-band Graphic EQ to notch out stage feedback frequencies before reaching the Piano and Organ CP8 monitors—something the analog MG16 alone cannot do. |
+| **Route Choir Monitors (CP8) through DL16 → M32C Parametric EQ** | Routing the MG16's discrete monitor send through the DL16 allows the M32C's channel PEQ and Bus 06 6-band parametric EQ (plus peak limiting) to surgically notch out stage feedback frequencies before reaching the Piano and Organ CP8 monitors—something the analog MG16 alone cannot do. |
 | **Mono XLR Passthroughs (Interim Phase 1)** | Daisy-chaining Stage Left → Stage Right K12.2s and Piano → Organ CP8s via built-in XLR passthroughs conserved limited DL16 outputs during Phase 1 while immediately upgrading choir sound quality. Phase 2 DL32 unlocks discrete stereo/monitor outputs. |
 | **Heavily Compressed Mono Bus for PPA T35 Hearing Assist** | Hard-of-hearing parishioners need consistent, clear speech regardless of whether a reader whispers or projects loudly. Applying 100:1 RMS compression on the Mono bus levels out dynamic swings before feeding the Williams Sound PPA T35. |
 | **SurgeX SX-1115-RT Power Sequencing (Phase 2)** | Eliminates speaker thumps on power-up, protects expensive digital audio gear from utility surges, and provides reliable remote turn-on sequencing after power outages. |
