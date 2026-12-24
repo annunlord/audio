@@ -62,4 +62,4 @@ Personal phone numbers and emails are kept **out of git** so they never appear o
 ## Hardware Manuals & Backups
 
 - `manuals/` — Archived PDF manuals, CAD drawings, and firmware for Midas M32C, DL16, DL32, Yamaha MG16, FSR ML-800, Williams Sound PPA T35, and SurgeX SX-1115-RT.
-- `backup/usb/` — Current deployed M32C USB console backup (dated 2026-12-21).
+- `backup/usb/` — Current deployed M32C USB console backup (dated 2026-12-24).

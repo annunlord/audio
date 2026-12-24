@@ -36,7 +36,7 @@ If routing, EQ, or fader levels were altered for a special event or accidentally
 Use this only if Mixing Station / network control is unavailable:
 
 > [!NOTE]
-> **Verified Console Backup:** `backup/usb/M32C_1970-01-01_00h00/console.bak` in this repository is the deployed console backup dated **2026-12-21** (M32C Firmware `4.09`, `M32C-09-6D-3D`), including `LAV1`/`LAV2`, `Bus 03` (`FX8` GEQ), `Bus 04` (`Church Mains`), and `Bus 06` (`Choir MON`) routing.
+> **Verified Console Backup:** `backup/usb/M32C_1970-01-01_00h00/console.bak` in this repository is the deployed console backup dated **2026-12-24** (M32C Firmware `4.09`, `M32C-09-6D-3D`), including `LAV1`/`LAV2`, `Bus 03` (`FX8` GEQ), `Bus 04` (`Church Mains`), and `Bus 06` (`Choir MON`) routing.
 
 1. Copy the verified current `console.bak` (or `.shw` file) to the root directory of a **FAT32-formatted** USB flash drive.
 2. Insert the USB drive into the front USB port on the **Midas M32C** in the Sacristy rack.
@@ -69,7 +69,7 @@ Use this only if Mixing Station / network control is unavailable:
 ## 5. M32C Routing & Configuration Reference
 
 > [!NOTE]
-> The channel, bus, and signal-processing tables below reflect the deployed **2026-12-21** M32C console backup (`backup/usb/M32C_1970-01-01_00h00/console.bak`).
+> The channel, bus, and signal-processing tables below reflect the deployed **2026-12-24** M32C console backup (`backup/usb/M32C_1970-01-01_00h00/console.bak`).
 
 ### AES50 Stagebox Topology
 - **AES50-B (Current — Sacristy DL16):** Handles sanctuary wireless/wired inputs, Yamaha MG16 choir main & monitor inputs, PPA T35 output, FSR ML-800 mono output, K12.2 mono main output, and CP8 mono monitor output.
@@ -119,9 +119,10 @@ Use this only if Mixing Station / network control is unavailable:
 - **Channel HPF:** `59–82 Hz` on wired spoken-word mics (Ch 1–4), `124 Hz` on wireless lavaliers (Ch 5–6), and `42 Hz` on `Choir Mon In` (Ch 14); HPF is off on `Choir L/R` (Ch 15–16).
 - **Channel Dynamics:** Brickwall peak limiting (`100:1` ratio) on spoken-word mics (`-26.5 dB` threshold) and choir inputs Ch 14–16 (`-20.0 dB` threshold) to catch mic taps and transients.
 - **Church Mics Subgroup (`Bus 03`) Insert:** `FX8 (31-band GEQ, FX8L)` **Pre-Fader** for worship space feedback rejection (cuts up to `-15.0 dB` in low/low-mid build-up). Main L/R insert is **OFF**.
-- **Choir Mains (`Bus 04: Church Mains`):** Subgroup for `Choir L/R` (Ch 15–16, bypassing AutoMixer) with 6-band PEQ (`-3.5 dB` @ 232 Hz) feeding DL16 Out 6 (QSC K12.2 Stage L/R).
+- **Choir Mains (`Bus 04: Church Mains`):** Subgroup for `Choir L/R` (Ch 15–16 at unity `0.0 dB`, bypassing AutoMixer; 4-band PEQ cuts @ 195 Hz, 418 Hz, 2.43 kHz, 4.52 kHz; `FX5` Dual GEQ inserted post-fader, currently flat) with Bus 04 6-band PEQ (`-3.5 dB` @ 232 Hz) feeding DL16 Out 6 (QSC K12.2 Stage L/R).
 - **Choir Monitors (`Bus 06: Choir MON`):** Post-fader bus fed by Ch 14 (`Choir Mon In`, `0.0 dB` send) plus a nominal `-43 dB` spoken-word send, with 6-band PEQ feedback notches (202 Hz, 286 Hz, 752 Hz, 1.02 kHz, 1.35 kHz, 5.57 kHz) feeding DL16 Out 1 (QSC CP8 Piano/Organ).
 - **Matrix 1–4 Inserts:** `FX6` & `FX7 (Dual GEQs)` Pre-Fader for independent overflow room ringing-out (Phase 2 / DL32).
+- **FX1–FX4:** Set to insert mode (`INS`) and unused (not inserted on any channel or bus).
 - **Mono/Center Bus (`Headphones`):** Heavy RMS Compression (`100:1` ratio, `-35.0 dB` threshold) feeding both DL16 Out 7 (Williams Sound PPA T35) and DL16 Out 8 (FSR ML-800).
 
 ---

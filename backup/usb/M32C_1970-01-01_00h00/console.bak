@@ -1,9 +1,9 @@
-#4.0# console.bak     2026-12-21_19h35 M32C 4.09 M32C-09-6D-3D                                                                 
+#4.0# console.bak     2026-12-24_10h16 M32C 4.09 M32C-09-6D-3D                                                                 
 -prefs "ablesque" 80 50 100 50 ON 48K INT ON ON ON ON OFF OFF OFF %0001 OFF SCENES 24h OFF OFF NORM "M32C-09-6D-3D" USB 0 ""
 -prefs/ip ON
--prefs/ip/addr 169 254 109 61
--prefs/ip/mask 255 255 0 0
--prefs/ip/gateway 0 0 0 0
+-prefs/ip/addr 10 10 20 2
+-prefs/ip/mask 255 255 255 252
+-prefs/ip/gateway 10 10 20 1
 -prefs/remote ON MC MIDI %00000000000001
 -prefs/card USB 32/32 32/32 IN WC 64 1-32 1-32 BOTH 32Ch USB AUTO SD1
 -prefs/rta 70% 18 ON 1 POST BAR %000000 PEAK 1.00 OFF 1 1
@@ -600,13 +600,13 @@
 /ch/15/gate/filter OFF 3.0 990.9
 /ch/15/dyn ON COMP PEAK LOG -20.0 100 2 0.00 2 25.1 4000 POST 0 100 OFF
 /ch/15/dyn/filter OFF 3.0 990.9
-/ch/15/insert OFF POST FX1L
+/ch/15/insert ON POST FX5L
 /ch/15/eq ON
 /ch/15/eq/1 PEQ 195.4 -3.25 2.0
 /ch/15/eq/2 PEQ 417.9 -1.25 2.0
-/ch/15/eq/3 PEQ 1k97 +0.00 2.0
-/ch/15/eq/4 HShv 10k02 +0.00 2.0
-/ch/15/mix ON  -4.0 OFF -100 OFF   -oo
+/ch/15/eq/3 PEQ 2k43 -2.00 2.2
+/ch/15/eq/4 PEQ 4k52 -2.00 4.5
+/ch/15/mix ON   0.0 OFF -100 OFF   -oo
 /ch/15/mix/01 ON   -oo -100 GRP 0
 /ch/15/mix/02 ON   -oo
 /ch/15/mix/03 OFF   -oo -100 GRP 0
@@ -632,13 +632,13 @@
 /ch/16/gate/filter OFF 3.0 990.9
 /ch/16/dyn ON COMP PEAK LOG -20.0 100 2 0.00 2 25.1 4000 POST 0 100 OFF
 /ch/16/dyn/filter OFF 3.0 990.9
-/ch/16/insert OFF POST FX1R
+/ch/16/insert ON POST FX5R
 /ch/16/eq ON
 /ch/16/eq/1 PEQ 195.4 -3.25 2.0
 /ch/16/eq/2 PEQ 417.9 -1.25 2.0
-/ch/16/eq/3 PEQ 1k97 +0.00 2.0
-/ch/16/eq/4 HShv 10k02 +0.00 2.0
-/ch/16/mix ON  -4.0 OFF +100 OFF   -oo
+/ch/16/eq/3 PEQ 2k43 -2.00 2.2
+/ch/16/eq/4 PEQ 4k52 -2.00 4.5
+/ch/16/mix ON   0.0 OFF +100 OFF   -oo
 /ch/16/mix/01 ON   -oo +100 GRP 0
 /ch/16/mix/02 ON   -oo
 /ch/16/mix/03 OFF   -oo +100 GRP 0
@@ -830,7 +830,7 @@
 /ch/22/eq/2 PEQ 496.6 +0.00 2.0
 /ch/22/eq/3 PEQ 1k97 +0.00 2.0
 /ch/22/eq/4 HShv 10k02 +0.00 2.0
-/ch/22/mix OFF -89.5 OFF +0 OFF   -oo
+/ch/22/mix OFF   -oo OFF +0 OFF   -oo
 /ch/22/mix/01 OFF   -oo +0 GRP 0
 /ch/22/mix/02 OFF   -oo
 /ch/22/mix/03 OFF   -oo +0 GRP 0
@@ -2003,17 +2003,17 @@
 /dca/7/config "DCA 7" 70 WH
 /dca/8 ON   0.0
 /dca/8/config "DCA 8" 70 WH
-/fx/1 VRM
+/fx/1 VREV
 /fx/1/source INS INS
-/fx/1/par 20 0.75 12 6 22 0.5 1.10 0.69 167 3k1 28 34 OFF 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+/fx/1/par 40 3.0 100 OFF FRONT 0.0 76 11k9 1.00 0.70 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 /fx/2 HALL
-/fx/2/source MIX14 MIX14
+/fx/2/source INS INS
 /fx/2/par 20 1.57 60 5k74 25 0.0 83 7k2 0.95 25 50 30 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 /fx/3 DLY
-/fx/3/source MIX15 MIX15
+/fx/3/source INS INS
 /fx/3/par 100 223 ST 1 1 13 10 20k0 97 30 30 20k0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 /fx/4 CRS
-/fx/4/source MIX16 MIX16
+/fx/4/source INS INS
 /fx/4/par 0.50 15 15 19.9 19.9 100 97 15k1 120 100 85 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 /fx/5 GEQ2
 /fx/5/par 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0
