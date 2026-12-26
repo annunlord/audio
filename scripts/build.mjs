@@ -75,6 +75,15 @@ const SECTIONS = [
     badgeClass: 'badge-expert',
     bannerClass: 'expert',
   },
+  {
+    file: '06-remote-access.md',
+    slug: 'remote-access.html',
+    tab: 'TAB 6',
+    shortTitle: 'Remote-Access Audio Bridge',
+    audience: 'Audio Techs Only',
+    badgeClass: 'badge-expert',
+    bannerClass: 'expert',
+  },
 ];
 
 function deepMerge(base, override) {

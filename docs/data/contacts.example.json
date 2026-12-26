@@ -9,7 +9,7 @@
     "name": "Parish Audio Lead",
     "phone": "[Private — add in contacts.local.json]",
     "email": "[Private — add in contacts.local.json]",
-    "when": "Before/during Mass audio emergencies, Mixing Station resets, routing issues"
+    "when": "Before/during Mass audio emergencies, Mixing Station resets, routing issues, church WAN Ethernet uplink"
   },
   "backup_tech": {
     "name": "Backup Audio Tech",
@@ -21,7 +21,7 @@
     "name": "Facilities Manager",
     "phone": "[Private — add in contacts.local.json]",
     "email": "[Private — add in contacts.local.json]",
-    "when": "Building power outages, mechanical room access, Wi-Fi/iPad access provisioning"
+    "when": "Building power outages, mechanical room access"
   },
   "choir_director": {
     "name": "Music / Choir Director",
@@ -35,7 +35,7 @@
     "when": "Hardware failures, amplifier/speaker replacement, structural wiring changes"
   },
   "network": {
-    "iot_vlan_note": "Connect iPad/tablet to the IoT VLAN (contact Facilities Manager for current password).",
-    "m32_hostname": "m32-1.annunlord.com"
+    "remote_access_note": "Connect via Tailscale (Node Sharing provisioned by Parish Audio Lead) and enter 100.122.9.127 manually.",
+    "bridge_tailscale_ip": "100.122.9.127"
   }
 }

@@ -22,6 +22,7 @@ const expectedPages = [
   'system-states.html',
   'wire-diagrams.html',
   'expert-guide.html',
+  'remote-access.html',
 ];
 
 for (const page of expectedPages) {

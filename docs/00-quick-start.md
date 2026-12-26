@@ -25,3 +25,4 @@ The audio system is designed to be **"set and forget."** Under normal conditions
 | **Understand how the system works** (Past, Present, Future states & *why* decisions were made) | **Tab 3: System Architecture & History** | Staff, Leadership, Techs |
 | **Trace a physical cable or plan upgrades** (Current & Future State wire diagrams) | **Tab 4: Detailed Wire Diagrams** | Techs, Integrators, Facilities |
 | **Use Mixing Station, restore a console Scene/Show, or inspect M32C routing** | **Tab 5: Expert Troubleshooting & M32C** | **Audio Techs Only** |
+| **Connect remotely via Tailscale or manage the Protectli audio bridge** | **Tab 6: Remote-Access Audio Bridge** | **Audio Techs Only** |

@@ -15,6 +15,7 @@ This section documents how the Annunciation of the Lord audio system evolved, ho
 | **Room Combining** | **FSR ML-800** + ML-116 & Sacristy wall panels | **FSR ML-800** + ML-116 & Sacristy wall panels *(still active)* | **M32C Matrices (Z1–Z7)** + **Zero-fee replacement wall panels** *(reusing existing wiring if feasible)* |
 | **Hearing Assist** | Legacy feed from the Mono out on the DN-312X   | **Williams Sound PPA T35** fed from heavily compressed M32C Mono bus (DL16 Out 7) | **Williams Sound PPA T35** fed from dedicated compressed Mono output |
 | **Power Control** | Unsequenced/un surge protected AC power  | Manual switches / existing rack power | **SurgeX SX-1115-RT** power conditioning & remote turn-on sequencing |
+| **Remote Access & Control** | None (local physical access only) | Isolated **Protectli Vault FW4B** + **Tailscale** zero-trust bridge (`100.122.9.127`) for M32C & X18 Air | Same zero-trust bridge + dedicated local tech Wi-Fi AP (`enp4s0`) |
 
 ---
 
@@ -52,6 +53,8 @@ The system is currently in **Phase 1 (Hybrid Transitional)**: digital mixing and
 4. **Choir Monitor Path (Mono via XLR Passthrough with M32C EQ):**
    - The Yamaha MG16 sends a **discrete monitor/aux feed** into the **Sacristy DL16 Input 14**.
    - The **M32C** applies channel PEQ (42 Hz HPF, 100:1 peak limiter, 4-band PEQ) and **Bus 06 (Choir MON)** 6-band parametric EQ to ring out monitor feedback, then routes it out of **DL16 Output 1** → **QSC CP8 #1 (Piano Monitor)** → *XLR passthrough* → **QSC CP8 #2 (Organ Monitor)**.
+5. **Isolated Remote-Access Control Bridge:**
+   - A 4-NIC **Protectli Vault FW4B** running minimized **Ubuntu Server 26.04.1 LTS** sits in the Sacristy rack behind the unmanaged church NAT (`enp1s0`) and exposes the **M32C** (`enp2s0`, `10.10.20.2`, UDP `10023`) and occasional **Behringer X18 Air** (`enp3s0`, `10.10.30.2`, UDP `10024`) over a zero-trust **Tailscale** bridge (`100.122.9.127`, `tag:audio-bridge`). Both consoles remain physically isolated on routed `/30` subnets with zero internet access and zero lateral visibility (see **Tab 6**).
 
 *(See **Tab 4** for the full-page Current State Physical Wire Diagram.)*
 
@@ -72,6 +75,8 @@ The goal of Phase 2 is to eliminate the aging FSR ML-800 bottleneck, unlock full
    - Keep the physical Yamaha MG16 at the choir area so musicians maintain tactile, immediate control over their own mix without touching the M32C.
 4. **SurgeX SX-1115-RT Power Conditioning & Sequencing:**
    - Deploy **SurgeX SX-1115-RT** units (manuals archived in `manuals/surgex-sx1115-rt/`) for zero-let-through surge protection and remote sequenced power-up/power-down (mixers/DSP on first, amplifiers/speakers on last; reverse on shutdown) to eliminate turn-on pops and simplify recovery after outages.
+5. **Dedicated Local Tech Wi-Fi AP (`enp4s0`):**
+   - Add a dedicated local tech-only Wi-Fi AP on spare NIC 4 (`enp4s0`) for in-room iPad mixing without relying on church Wi-Fi or cellular data (see **Tab 6, Section 7**).
 
 ### Open Architectural Decision: Replacement Wall Panels
 
@@ -97,3 +102,7 @@ The goal of Phase 2 is to eliminate the aging FSR ML-800 bottleneck, unlock full
 | **Heavily Compressed Mono Bus for PPA T35 Hearing Assist** | Hard-of-hearing parishioners need consistent, clear speech regardless of whether a reader whispers or projects loudly. Applying 100:1 RMS compression on the Mono bus levels out dynamic swings before feeding the Williams Sound PPA T35. |
 | **SurgeX SX-1115-RT Power Sequencing (Phase 2)** | Eliminates speaker thumps on power-up, protects expensive digital audio gear from utility surges, and provides reliable remote turn-on sequencing after power outages. |
 | **Zero-Fee Replacement Wall Panels (Phase 2)** | Church infrastructure should remain maintainable for 10+ years without vendor lock-in or annual software subscriptions. Reusing existing wallplate wiring minimizes installation disruption and cost. |
+| **Protectli Vault FW4B over Laptop / NUC (Remote Bridge)** | Eliminates lithium-ion battery swelling hazards in a 24/7 rack environment, provides reliable automatic power-on after AC power loss (verified on SeaBIOS/Coreboot), and supplies 4 physical NICs for hardware-level port isolation. |
+| **Tailscale over SSH / Cloudflare Tunnels** | M32C and X18 Air OSC require native **UDP** (`10023`/`10024`). Tailscale passes UDP natively across uncontrolled double/symmetric church NAT and falls back automatically to encrypted TCP/443 DERP relays if outbound UDP is blocked. |
+| **DNAT + Masquerade over Tailscale Subnet Routing** | Enables **Tailscale Node Sharing** (which does not pass subnet routes), eliminates IP collision risks with remote techs' home LANs, requires zero static routing on the church router, and lets both consoles share `100.122.9.127` cleanly because their OSC ports (`10023` vs `10024`) do not collide. |
+| **Minimal Ubuntu Server 26.04.1 LTS over OPNsense** | Smaller attack surface (no WebGUI/PHP stack), 5-year LTS with `unattended-upgrades` and Canonical Livepatch for hands-off reliability in an AV closet, first-class Linux Tailscale support, and a concise, directly auditable `nftables.conf`. |

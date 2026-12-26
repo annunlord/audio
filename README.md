@@ -17,6 +17,7 @@ Public audio system documentation, non-technical troubleshooting binder, and phy
 | **Tab 3** | `docs/03-system-states.md` | Staff / Techs | Past, Present, and Desired Future states + architectural "Why" decisions |
 | **Tab 4** | `docs/04-wire-diagrams.md` | Techs / Facilities | Full-page landscape SVG wire diagrams (`docs/diagrams/`) & signal flow |
 | **Tab 5** | `docs/05-expert-guide.md` | **Audio Techs Only** | Mixing Station, Scene/Show restore, USB fallback, M32C routing & manual index |
+| **Tab 6** | `docs/06-remote-access.md` | **Audio Techs Only** | Isolated Protectli + Tailscale remote-access bridge, security model & admin runbook |
 
 ---
 
@@ -63,3 +64,4 @@ Personal phone numbers and emails are kept **out of git** so they never appear o
 
 - `manuals/` — Archived PDF manuals, CAD drawings, and firmware for Midas M32C, DL16, DL32, Yamaha MG16, FSR ML-800, Williams Sound PPA T35, and SurgeX SX-1115-RT.
 - `backup/usb/` — Current deployed M32C USB console backup (dated 2026-12-24).
+- `backup/remote-access/` — Provisioning script (`setup-audio-bridge.sh`) and backed-up Netplan, `dnsmasq`, and `nftables` configs for the Protectli Vault FW4B remote-access bridge.

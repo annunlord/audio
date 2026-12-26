@@ -62,3 +62,16 @@ flowchart LR
     MG16Mon --> MonDSP --> MonBus --> OutCP8
     MonoBus --> OutFSR & OutPPA
 ```
+
+---
+
+## 4. Remote-Access Bridge Physical Ethernet Wiring (Sacristy Rack)
+
+In addition to the audio signal paths above, control-plane Ethernet for the digital consoles is terminated on the 4-NIC **Protectli Vault FW4B** (`100.122.9.127` via Tailscale) in the Sacristy rack rather than directly on the church LAN:
+
+- **NIC 1 (`enp1s0` — WAN):** Patch cable to unmanaged church LAN/NAT uplink (DHCPv4 outbound only).
+- **NIC 2 (`enp2s0` — M32C):** Dedicated point-to-point patch cable to the **Midas M32C** Ethernet port (`10.10.20.1/30` ↔ `10.10.20.2`, OSC UDP `10023`).
+- **NIC 3 (`enp3s0` — X18 Air):** Dedicated point-to-point patch cable for the occasional **Behringer X18 Air** (`10.10.30.1/30` ↔ `10.10.30.2`, OSC UDP `10024`; rear switch set to `ETHERNET`).
+- **NIC 4 (`enp4s0` — Spare):** Administratively `down`; reserved for a future 3rd console or dedicated local tech Wi-Fi AP.
+
+*(See **Tab 6: Remote-Access Audio Bridge** for the full packet-flow diagram, firewall/DNAT rules, and client connection steps.)*

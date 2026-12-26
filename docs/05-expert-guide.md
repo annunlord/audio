@@ -5,19 +5,22 @@
 
 ---
 
-## 1. Connecting to Mixing Station (Laptop)
+## 1. Connecting to the M32C (Remote or In-Room)
 
 Under normal operation, the M32C runs unattended. Connect only when diagnosing a technical fault, making a special-event override, or restoring a baseline scene.
 
-### Network Connection
-- **Wireless (Tablet):** {{contacts.network.iot_vlan_note}}
-- **Wired (Laptop):** Connect via Ethernet directly to the audio network jack in the Sacristy equipment rack.
+Both the **M32C** and occasional **X18 Air** are isolated behind the Sacristy **Protectli Vault FW4B** zero-trust Tailscale bridge (`100.122.9.127`) rather than placed on the church LAN/Wi-Fi.
 
-### Launching Mixing Station
-1. Open the **Mixing Station** app.
-2. Select the **X32 / M32** console family.
-3. Tap **Connect** (auto-discovery).
-4. If the console does not appear automatically, connect manually using hostname: `{{contacts.network.m32_hostname}}`.
+> [!IMPORTANT]
+> **Manual IP Required:** UDP auto-discovery broadcasts do **not** cross Layer 3 VPNs. Always connect to **Tailscale** first and enter **`100.122.9.127`** manually—do not wait for auto-discovery.
+
+### Quick Connection Steps
+1. Connect to **Tailscale** on your laptop, tablet, or phone (even when mixing in-room over church Wi-Fi or cellular; external techs use **Tailscale Node Sharing** on their own account).
+2. Open your mixer control app and enter **`100.122.9.127`** manually:
+   - **M32C (Main Console — UDP `10023`):** Use **M32-Edit** (*Setup → Connection*, choose **Mixer → PC** on sync) or **Mixing Station** (**X32 / M32** mode).
+   - **X18 Air (Occasional Choir Console — UDP `10024`):** Use **X-Air Edit** or **Mixing Station** (**X-Air** mode) with the X18 rear switch set to `ETHERNET`.
+
+*(For full bridge architecture, Tailscale Node Sharing onboarding, SSH administration, and firewall details, see **Tab 6: Remote-Access Audio Bridge**.)*
 
 ---
 
