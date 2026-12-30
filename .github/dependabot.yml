@@ -15,6 +15,8 @@ multi-ecosystem-groups:
       timezone: "America/Chicago"
     labels:
       - "dependencies"
+    commit-message:
+      prefix: "chore"
 
 updates:
   # GitHub Actions workflows (.github/workflows/*.yml)
@@ -43,8 +45,6 @@ updates:
     multi-ecosystem-group: "docs-toolchain"
     patterns:
       - "*"
-    commit-message:
-      prefix: "chore"
 
   # Pinned Playwright base image in Dockerfile (updates both tag and @sha256 digest)
   - package-ecosystem: "docker"
@@ -52,5 +52,3 @@ updates:
     multi-ecosystem-group: "docs-toolchain"
     patterns:
       - "*"
-    commit-message:
-      prefix: "chore"
