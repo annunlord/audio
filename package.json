@@ -11,8 +11,8 @@
     "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
-    "marked": "18.3.0",
-    "mermaid": "12.4.0",
-    "playwright": "1.52.0"
+    "marked": "18.4.4",
+    "mermaid": "13.0.0",
+    "playwright": "1.66.1"
   }
 }
