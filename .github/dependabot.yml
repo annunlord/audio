@@ -1,0 +1,56 @@
+# Dependabot configuration for Annunciation Audio Documentation
+# Docs: https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
+
+version: 2
+
+# Group npm (package.json / package-lock.json) and Docker (Dockerfile) together so
+# `playwright` and `mcr.microsoft.com/playwright` are updated in the same PR.
+# (Dockerfile sets PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1, so both versions must match.)
+multi-ecosystem-groups:
+  docs-toolchain:
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Chicago"
+    labels:
+      - "dependencies"
+
+updates:
+  # GitHub Actions workflows (.github/workflows/*.yml)
+  # Supports SHA-pinned actions and updates accompanying version comments.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "America/Chicago"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "github-actions"
+    commit-message:
+      prefix: "ci"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # Node.js build dependencies (marked, mermaid, playwright)
+  - package-ecosystem: "npm"
+    directory: "/"
+    multi-ecosystem-group: "docs-toolchain"
+    patterns:
+      - "*"
+    commit-message:
+      prefix: "chore"
+
+  # Pinned Playwright base image in Dockerfile (updates both tag and @sha256 digest)
+  - package-ecosystem: "docker"
+    directory: "/"
+    multi-ecosystem-group: "docs-toolchain"
+    patterns:
+      - "*"
+    commit-message:
+      prefix: "chore"
